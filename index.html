@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainer Videos for Software &amp; Tech Brands | MoveUp Vision</title>
+<meta name="description" content="Explainer videos for software and tech brands: one film, 40 to 97 seconds, cut into short versions for your ads. Scripted with you, drawn for your brand. 2026 Telly Silver.">
+<!-- Protótipo de LP de campanha: fora do índice de busca (no site real, as LPs em /lp/ também são noindex). -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/logo-moveup-on-light.png">
+<!--
+  PROTÓTIPO — MoveUp Studio · LP do Vision para Google Ads (Austrália)
+  Referência visual e estrutural para o desenvolvedor do cliente. Não é código de produção:
+  o formulário não envia e não há tags. Ver DEVELOPER-BRIEF.md.
+-->
+<style>
+/* =========================================================
+   FONTES — arquivos do site atual (moveupstudio.co.nz)
+   ========================================================= */
+@font-face{font-family:"General Sans";src:url("assets/fonts/general-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"General Sans";src:url("assets/fonts/general-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"TGS Perfect Condensed";src:url("assets/fonts/tgs-perfect-condensed-700.woff") format("woff");font-weight:700;font-display:swap}
+
+/* =========================================================
+   TOKENS — cores e escala do site atual
+   ========================================================= */
+:root{
+  --concrete:#F2F2F2; --ink:#000000; --white:#FFFFFF; --mid:#6B6B6B; --alto:#D9D9D9;
+  --line-dark:rgba(255,255,255,.16); --gold:#C79744; --teal:#76CDDA;
+  --face:"General Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --big:"TGS Perfect Condensed","Arial Narrow",Impact,sans-serif;
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:32px; --s-5:48px; --s-6:64px; --s-7:80px;
+  --sec-y:64px; --pad-x:20px; --maxw:1320px; --nav-h:64px;
+  --h-hero:clamp(40px,4.8vw,72px);
+  --h-l:clamp(36px,5.2vw,80px);
+  --h-m:clamp(24px,2.4vw,36px);
+  --track:-.045em;
+}
+@media (min-width:768px){ :root{ --sec-y:96px; --pad-x:32px; } }
+@media (min-width:1025px){ :root{ --sec-y:128px; --pad-x:40px; } }
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--face);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:400;letter-spacing:var(--track);margin:0}
+p{margin:0}
+.container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad-x);position:relative}
+section{padding-block:var(--sec-y);position:relative}
+.escuro{background:var(--ink);color:var(--white)}
+.escuro .apoio{color:rgba(255,255,255,.62)}
+.apoio{color:var(--mid)}
+
+/* Fios de coluna aparentes — assinatura do site atual */
+.linhas-grid{position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:difference;opacity:.1}
+.linhas-grid .container{height:100%;display:flex}
+.linhas-grid span{flex:1;border-left:1px solid #fff}
+.linhas-grid span:last-child{border-right:1px solid #fff}
+.linhas-grid span:nth-child(n+3){display:none}
+@media (min-width:768px){ .linhas-grid span:nth-child(n+3){display:block} .linhas-grid span:nth-child(n+5){display:none} }
+@media (min-width:1025px){ .linhas-grid span:nth-child(n+5){display:block} }
+
+.rotulo{display:flex;align-items:center;gap:var(--s-1);font-size:13px;color:var(--mid);margin-bottom:var(--s-3)}
+.rotulo::before{content:"";width:6px;height:6px;background:currentColor}
+.escuro .rotulo{color:rgba(255,255,255,.62)}
+
+/* =========================================================
+   BOTÕES — retos, sem raio
+   ========================================================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;
+  background:var(--ink);color:var(--concrete);font:600 15px/1 var(--face);text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.escuro .btn{background:var(--white);color:var(--ink);border-color:var(--white)}
+.escuro .btn:hover{background:transparent;color:var(--white)}
+.link-seta{display:inline-flex;align-items:center;gap:8px;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.link-seta:hover{text-decoration-thickness:2px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.topo{position:sticky;top:0;z-index:20;background:var(--concrete);border-bottom:1px solid var(--alto)}
+.topo .container{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.topo .logo img{height:36px;width:auto}
+.topo nav{display:none}
+.topo nav ul{display:flex;gap:var(--s-4);list-style:none;margin:0;padding:0}
+.topo nav a{font-size:14px;text-decoration:none;color:var(--mid)}
+.topo nav a:hover{color:var(--ink)}
+.topo .btn{min-height:40px;padding:10px 18px;font-size:14px}
+@media (min-width:1025px){ .topo nav{display:block} }
+
+/* =========================================================
+   HERO — cabe na primeira tela: texto e filme lado a lado no desktop
+   ========================================================= */
+.hero{padding-block:var(--s-5)}
+.hero .container{display:flex;flex-direction:column;gap:var(--s-5)}
+.hero-texto{display:flex;flex-direction:column;gap:var(--s-3)}
+.hero .local{font-size:13px;color:var(--mid)}
+.hero h1{font-size:var(--h-hero);line-height:.95;max-width:13ch}
+.hero .lede{font-size:clamp(17px,1.4vw,21px);line-height:1.4;max-width:36ch}
+.hero .acoes{margin-top:var(--s-1)}
+.hero-filme{position:relative;display:block;text-decoration:none;color:var(--white);background:var(--ink)}
+.hero-filme video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.legenda-filme{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-2);padding:var(--s-2);
+  background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:13px}
+.play{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.play::before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+@media (min-width:1025px){
+  /* deixa ~100px da faixa de logos aparecer na primeira tela */
+  .hero{min-height:calc(100vh - var(--nav-h) - 100px);display:flex;align-items:center;padding-block:var(--s-5)}
+  .hero > .container{flex-direction:row;align-items:center;justify-content:space-between}
+  .hero-texto{flex:0 0 42%}
+  .hero-filme{flex:0 0 53%}
+}
+
+/* =========================================================
+   LOGOS — carrossel infinito
+   ========================================================= */
+.marcas{padding-block:var(--s-6)}
+.marcas p{font-size:13px;margin-bottom:var(--s-4)}
+.carrossel{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.carrossel-trilha{display:flex;width:max-content;animation:rolar 40s linear infinite}
+.carrossel:hover .carrossel-trilha{animation-play-state:paused}
+.carrossel ul{display:flex;align-items:center;gap:var(--s-6);list-style:none;margin:0;padding:0 var(--s-6) 0 0}
+.carrossel img{height:22px;width:auto;opacity:.85}
+.carrossel img.logo-alto{height:34px}
+@keyframes rolar{to{transform:translateX(-50%)}}
+@media (min-width:1025px){ .carrossel ul{gap:var(--s-7);padding-right:var(--s-7)} .carrossel img{height:28px} .carrossel img.logo-alto{height:42px} }
+
+/* =========================================================
+   TÍTULO DE SEÇÃO
+   ========================================================= */
+.secao-titulo{display:flex;flex-direction:column;gap:var(--s-2);margin-bottom:var(--s-6)}
+.secao-titulo h2{font-size:var(--h-l);line-height:.95;max-width:16ch}
+.secao-titulo .lede{font-size:18px;max-width:52ch}
+
+/* =========================================================
+   VISION — o produto
+   ========================================================= */
+/* Exemplo real: filme principal + versões curtas (PayFast) */
+.exemplo{display:flex;flex-direction:column;gap:var(--s-2);margin:0}
+.exemplo-filmes{display:flex;flex-direction:column;gap:var(--s-2)}
+.filme-principal{position:relative;display:block;text-decoration:none;color:var(--white);background:var(--ink)}
+.filme-principal img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.versoes{display:flex;flex-wrap:wrap;gap:var(--s-1);list-style:none;margin:0;padding:0}
+.versao{flex:1 1 calc(50% - var(--s-1)/2);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-1);min-height:160px;padding:12px;
+  background:#0d1f17;color:var(--white);font-size:12px;line-height:1.3}
+.versao strong{font-weight:400;font-size:14px}
+.versao span{color:rgba(255,255,255,.6)}
+.exemplo .legenda{font-size:13px;color:var(--mid)}
+@media (min-width:768px){ .versoes{flex-wrap:nowrap} .versao{flex:1 1 0;min-height:220px} }
+@media (min-width:1025px){
+  .exemplo-filmes{flex-direction:row;align-items:stretch}
+  .filme-principal{flex:0 0 58%}
+  .versoes{flex:1}
+  .versao{min-height:0}
+}
+
+/* O que vem em todo filme */
+.incluso-vision{display:flex;flex-direction:column;gap:var(--s-5);margin-top:var(--s-7)}
+.incluso-vision h3{font-size:var(--h-m);line-height:1.1;max-width:14ch}
+.lista-incluso{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.lista-incluso li{flex:1 1 100%;padding:var(--s-2) 0;border-bottom:1px solid var(--alto);font-size:17px}
+.lista-incluso li span{display:block;font-size:14px;color:var(--mid)}
+@media (min-width:768px){ .lista-incluso li{flex:1 1 50%} .lista-incluso li:nth-child(odd){padding-right:var(--s-3)} }
+@media (min-width:1025px){
+  .incluso-vision{flex-direction:row;justify-content:space-between}
+  .incluso-vision > h3{flex:0 0 30%}
+  .lista-incluso{flex:0 0 64%}
+}
+
+/* Pacotes (sem preço) */
+.pacotes{margin-top:var(--s-7)}
+.pacotes-topo{display:flex;flex-direction:column;gap:var(--s-2);margin-bottom:var(--s-4)}
+.pacotes-topo h3{font-size:var(--h-m);line-height:1.1}
+.tabela-rolagem{overflow-x:auto}
+.tabela-pacotes{width:100%;border-collapse:collapse;background:var(--white);font-size:13px}
+.tabela-pacotes th,.tabela-pacotes td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--alto);vertical-align:top}
+.tabela-pacotes thead th{font-weight:400;font-size:18px;letter-spacing:-.02em;border-bottom:1px solid var(--ink)}
+.tabela-pacotes thead th small{display:block;font-size:12px;letter-spacing:0;color:var(--mid);margin-top:4px}
+.tabela-pacotes tbody th{font-weight:400;color:var(--mid)}
+.tabela-pacotes .destaque{background:#FAFAFA}
+.pacotes-rodape{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-4)}
+.pacotes-rodape p{font-size:15px;color:var(--mid);max-width:52ch}
+@media (min-width:768px){
+  .tabela-pacotes{font-size:15px}
+  .tabela-pacotes th,.tabela-pacotes td{padding:14px 16px}
+  .tabela-pacotes thead th{font-size:22px}
+}
+@media (min-width:1025px){ .pacotes-rodape{flex-direction:row;justify-content:space-between;align-items:center} }
+
+/* =========================================================
+   PROCESSO
+   ========================================================= */
+.processo{background:var(--white)}
+.etapas{display:flex;flex-direction:column;gap:var(--s-4);list-style:none;margin:0;padding:0}
+.etapa{display:flex;flex-direction:column;gap:var(--s-2)}
+.etapa .quadro{height:200px;border:1px solid var(--alto);background:var(--concrete);overflow:hidden}
+.etapa .quadro img{width:100%;height:100%;object-fit:cover}
+.etapa .roteiro{padding:var(--s-3);font-size:12px;line-height:1.6;color:#333;background:var(--white)}
+.etapa-num{font-size:13px;color:var(--mid)}
+.etapa h3{font-size:28px;line-height:1.1}
+.etapa p{font-size:15px;color:var(--mid);max-width:32ch}
+.incluso{display:flex;flex-direction:column;margin-top:var(--s-6);border-top:1px solid var(--ink)}
+.item-incluso{flex:1;padding:var(--s-3) 0;border-bottom:1px solid var(--alto)}
+.item-incluso strong{display:block;font-weight:400;font-size:var(--h-m);letter-spacing:-.03em;line-height:1.1}
+.item-incluso span{font-size:14px;color:var(--mid)}
+.cta-meio{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-6)}
+.cta-meio p{font-size:var(--h-m);letter-spacing:-.03em;line-height:1.15;max-width:22ch}
+@media (min-width:768px){
+  .etapas{flex-direction:row;flex-wrap:wrap}
+  .etapa{flex:1 1 calc(50% - var(--s-4))}
+}
+@media (min-width:1025px){
+  .etapa{flex:1 1 0}
+  .incluso{flex-direction:row}
+  .item-incluso{border-bottom:0;padding-right:var(--s-3)}
+  .item-incluso + .item-incluso{padding-left:var(--s-3);border-left:1px solid var(--alto)}
+  .cta-meio{flex-direction:row;align-items:center;justify-content:space-between}
+}
+
+/* =========================================================
+   TRABALHOS
+   ========================================================= */
+.trabalhos-grid{display:flex;flex-wrap:wrap;gap:var(--s-5) var(--s-3);list-style:none;margin:0;padding:0}
+.trabalho{flex:1 1 100%}
+.trabalho a{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.trabalho img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:opacity .2s}
+.trabalho a:hover img{opacity:.8}
+.trabalho .legenda{display:flex;justify-content:space-between;gap:var(--s-2);font-size:14px;border-top:1px solid var(--line-dark);padding-top:12px}
+.trabalho .legenda span{color:rgba(255,255,255,.55)}
+.trabalhos .nota{margin-top:var(--s-6);font-size:18px;max-width:46ch}
+@media (min-width:768px){ .trabalho{flex:1 1 calc(50% - var(--s-3))} }
+@media (min-width:1025px){ .trabalho{flex:0 1 calc(33.333% - var(--s-3)*2/3)} }
+
+/* =========================================================
+   FUNDADORES
+   ========================================================= */
+.fundadores .colunas{display:flex;flex-direction:column;gap:var(--s-5)}
+.fundadores .foto img{width:100%;height:auto}
+.fundadores h2{font-size:var(--h-l);line-height:.95;margin-bottom:var(--s-5)}
+.pessoa{padding:var(--s-3) 0;border-top:1px solid var(--alto)}
+.pessoa h3{font-size:22px;letter-spacing:-.02em}
+.pessoa .cargo{font-size:13px;color:var(--mid);margin:2px 0 var(--s-2)}
+.pessoa p{font-size:15px;max-width:52ch}
+.remoto{margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px solid var(--alto);font-size:15px;color:var(--mid)}
+@media (min-width:1025px){
+  .fundadores .colunas{flex-direction:row;align-items:flex-start}
+  .fundadores .foto{flex:0 0 46%;position:sticky;top:calc(var(--nav-h) + var(--s-4))}
+  .fundadores .texto{flex:1;padding-left:var(--s-5)}
+}
+
+/* =========================================================
+   DEPOIMENTOS
+   ========================================================= */
+.nota-google{display:flex;flex-direction:column;gap:var(--s-2);margin-bottom:var(--s-6)}
+.nota-google .nota{font-size:var(--h-l);letter-spacing:var(--track);line-height:.9}
+.nota-google .nota .estrelas{font-size:22px;letter-spacing:.1em;color:var(--gold);vertical-align:top}
+.depoimentos-lista{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+.depoimento{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-4);padding:var(--s-4) 0;border-top:1px solid var(--line-dark)}
+.depoimento blockquote{margin:0;font-size:19px;line-height:1.4}
+.depoimento figcaption{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.depoimento figcaption span{display:block;color:rgba(255,255,255,.55)}
+.depoimento img{width:44px;height:44px;object-fit:cover;filter:grayscale(1)}
+@media (min-width:1025px){
+  .nota-google{flex-direction:row;justify-content:space-between;align-items:flex-end}
+  .depoimentos-lista{flex-direction:row}
+  .depoimento{flex:1 1 0;padding:var(--s-4) var(--s-4) 0 0}
+  .depoimento + .depoimento{padding-left:var(--s-4);border-left:1px solid var(--line-dark)}
+}
+
+/* =========================================================
+   FAQ — <details> nativo (o GTM mede faq_click pelo <summary>)
+   ========================================================= */
+.faq .colunas{display:flex;flex-direction:column;gap:var(--s-5)}
+.faq h2{font-size:var(--h-l);line-height:.95}
+.perguntas{border-top:1px solid var(--ink)}
+.perguntas details{border-bottom:1px solid var(--alto)}
+.perguntas summary{display:flex;justify-content:space-between;gap:var(--s-2);padding:var(--s-3) 0;font-size:20px;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font-size:24px;line-height:1}
+.perguntas details[open] summary::after{content:"\2212"}
+.perguntas details p{padding:0 0 var(--s-3);font-size:16px;color:var(--mid);max-width:60ch}
+@media (min-width:1025px){
+  .faq .colunas{flex-direction:row}
+  .faq .colunas > header{flex:0 0 36%}
+  .perguntas{flex:1}
+}
+
+/* =========================================================
+   BRIEF — único ponto de conversão
+   ========================================================= */
+.brief .colunas{display:flex;flex-direction:column;gap:var(--s-6)}
+.brief h2{font-size:var(--h-l);line-height:.95;max-width:12ch}
+.brief .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.4;margin-top:var(--s-3);max-width:34ch}
+.passos{list-style:none;margin:var(--s-5) 0 0;padding:0;border-top:1px solid var(--line-dark)}
+.passos li{display:flex;gap:var(--s-2);padding:16px 0;border-bottom:1px solid var(--line-dark);font-size:18px;letter-spacing:-.01em}
+.passos li span{color:rgba(255,255,255,.55);font-size:13px;min-width:24px;padding-top:4px}
+.direto{margin-top:var(--s-5);font-size:14px;line-height:1.7}
+.direto a{text-decoration:none}
+.direto a:hover{text-decoration:underline}
+.cartao-form{background:var(--white);color:var(--ink);padding:var(--s-4) var(--s-3)}
+.cartao-form h3{font-size:var(--h-m);line-height:1.1;margin-bottom:var(--s-4)}
+.form-brief{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.campo{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:13px;color:var(--mid)}
+.campo input,.campo select,.campo textarea{width:100%;font:16px var(--face);color:var(--ink);background:var(--white);border:1px solid var(--alto);border-radius:0;padding:12px 14px;min-height:48px}
+.campo textarea{min-height:130px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
+.form-brief .btn{flex:1 1 100%}
+/* o cartão do formulário é branco dentro de seção escura: botão volta a ser preto */
+.escuro .cartao-form .btn{background:var(--ink);color:var(--concrete);border-color:var(--ink)}
+.escuro .cartao-form .btn:hover{background:transparent;color:var(--ink)}
+.form-nota{flex:1 1 100%;font-size:13px;color:var(--mid);text-align:center}
+.sucesso{font-size:var(--h-m);letter-spacing:-.03em;line-height:1.15}
+.sucesso span{display:block;margin-top:var(--s-2);font-size:16px;letter-spacing:0;color:var(--mid)}
+@media (min-width:768px){
+  .campo.metade{flex:1 1 calc(50% - var(--s-3))}
+  .cartao-form{padding:var(--s-5)}
+}
+@media (min-width:1025px){
+  .brief .colunas{flex-direction:row;justify-content:space-between;align-items:flex-start}
+  .brief .texto{flex:0 0 38%;position:sticky;top:calc(var(--nav-h) + var(--s-4))}
+  .cartao-form{flex:0 0 54%}
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape{background:var(--concrete);padding-top:var(--s-6);overflow:hidden;border-top:1px solid var(--alto)}
+.rodape .linhas{display:flex;flex-direction:column;gap:var(--s-4);font-size:14px}
+.rodape .linhas a{text-decoration:none}
+.rodape .linhas a:hover{text-decoration:underline}
+.rodape .contato{display:flex;flex-direction:column;gap:4px}
+.rodape .legal{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-3);color:var(--mid);font-size:13px}
+.wordmark{font:700 38vw/0.86 var(--big);letter-spacing:-.01em;text-align:center;margin:var(--s-6) 0 0;padding-bottom:1vw;
+  background:#0b2a30 url("assets/video/wordmark-fill-poster.webp") center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+@media (min-width:1025px){ .rodape .linhas{flex-direction:row;justify-content:space-between;align-items:flex-end} }
+
+/* =========================================================
+   MOVIMENTO — entrada do hero; respeita reduced-motion
+   ========================================================= */
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .local,.hero h1,.hero .lede,.hero .acoes,.hero-filme{animation:sobe .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .local{animation-delay:.05s}
+.hero h1{animation-delay:.12s}
+.hero .lede{animation-delay:.28s}
+.hero .acoes{animation-delay:.38s}
+.hero-filme{animation-delay:.48s}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="linhas-grid" aria-hidden="true"><div class="container"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+
+<!-- ======================= HEADER ======================= -->
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="MoveUp Studio">
+      <img src="assets/img/logo-moveup-on-light.png" alt="MoveUp Studio" width="367" height="240">
+    </a>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <!-- Todos os CTAs levam ao formulário (#brief). data-cta-location identifica cada um no GTM. -->
+    <a class="btn" href="#brief" data-cta="brief" data-cta-location="header">Send your brief</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======================= HERO =======================
+     Título e lede trocam por grupo de anúncio: ?v=explainer (padrão) | ?v=motion.
+     Textos no <script> do fim da página e no DEVELOPER-BRIEF.md. -->
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="container">
+    <div class="hero-texto">
+      <p class="local">MoveUp Vision · Motion design studio, Auckland</p>
+      <h1 id="hero-titulo" data-variante="titulo">Explainer videos for software and tech brands</h1>
+      <p class="lede" data-variante="lede">One film that shows what your product does, cut into short versions for your ads. Your buyers get it before the first call.</p>
+      <div class="acoes">
+        <a class="btn" href="#brief" data-cta="brief" data-cta-location="hero">Send your brief</a>
+        <a class="link-seta" href="#vision">What's in a Vision film ↓</a>
+      </div>
+    </div>
+
+    <!-- Filme-âncora: Crossware, 2026 Telly Silver. Preview em loop sem som; o clique abre o filme no Vimeo.
+         Em produção: disparar film_play no clique, como a home faz. -->
+    <a class="hero-filme" href="https://vimeo.com/1095642321" target="_blank" rel="noopener" data-film="Crossware explainer video" aria-label="Watch the Crossware explainer video, 1 minute 18">
+      <video src="assets/video/crossware-preview.mp4" poster="assets/work/crossware-explainer.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+      <span class="legenda-filme">
+        <span>Crossware explainer video · 1:18<br>2026 Telly Silver, B2B category</span>
+        <span class="play">Watch the film</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- ======================= LOGOS ======================= -->
+<section class="marcas escuro" aria-label="Brands we've worked with">
+  <div class="container">
+    <p class="apoio">Brands we've worked with</p>
+  </div>
+  <div class="carrossel">
+    <div class="carrossel-trilha">
+      <ul role="list">
+        <li><img src="assets/logos/xero.webp" alt="Xero" width="290" height="82"></li>
+        <li><img src="assets/logos/serato.webp" alt="Serato" width="308" height="77"></li>
+        <li><img src="assets/logos/samsung.webp" alt="Samsung" width="321" height="57"></li>
+        <li><img src="assets/logos/nokia.webp" alt="Nokia" width="312" height="76"></li>
+        <li><img src="assets/logos/crossware.webp" alt="Crossware" width="287" height="83"></li>
+        <li><img src="assets/logos/purchaseplus.webp" alt="PurchasePlus" width="307" height="78"></li>
+        <li><img src="assets/logos/payfast.webp" alt="PayFast" width="291" height="82"></li>
+        <li><img src="assets/logos/asknicely.webp" alt="AskNicely" width="321" height="73"></li>
+        <li><img src="assets/logos/halter.webp" alt="Halter" width="295" height="81"></li>
+        <li><img src="assets/logos/tsb.webp" alt="TSB" width="282" height="84"></li>
+        <li><img class="logo-alto" src="assets/logos/volkswagen.webp" alt="Volkswagen" width="153" height="153"></li>
+      </ul>
+      <!-- cópia idêntica para o loop sem emenda; oculta de leitores de tela -->
+      <ul aria-hidden="true">
+        <li><img src="assets/logos/xero.webp" alt="" width="290" height="82"></li>
+        <li><img src="assets/logos/serato.webp" alt="" width="308" height="77"></li>
+        <li><img src="assets/logos/samsung.webp" alt="" width="321" height="57"></li>
+        <li><img src="assets/logos/nokia.webp" alt="" width="312" height="76"></li>
+        <li><img src="assets/logos/crossware.webp" alt="" width="287" height="83"></li>
+        <li><img src="assets/logos/purchaseplus.webp" alt="" width="307" height="78"></li>
+        <li><img src="assets/logos/payfast.webp" alt="" width="291" height="82"></li>
+        <li><img src="assets/logos/asknicely.webp" alt="" width="321" height="73"></li>
+        <li><img src="assets/logos/halter.webp" alt="" width="295" height="81"></li>
+        <li><img src="assets/logos/tsb.webp" alt="" width="282" height="84"></li>
+        <li><img class="logo-alto" src="assets/logos/volkswagen.webp" alt="" width="153" height="153"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= VISION =======================
+     O produto da página. Conteúdo da página /our-works/vision-explainer-videos e de /pricing. -->
+<section class="vision" id="vision" aria-labelledby="vision-titulo">
+  <div class="container">
+    <header class="secao-titulo">
+      <p class="rotulo">Vision</p>
+      <h2 id="vision-titulo">One film, cut for every feed.</h2>
+      <p class="lede apoio">Your team explains the product on every sales call. We draw the problem first, then show your real screens solving it. Then we cut the film into short versions for your ads.</p>
+    </header>
+
+    <!-- Exemplo real: PayFast, filme principal + 4 versões curtas -->
+    <figure class="exemplo">
+      <div class="exemplo-filmes">
+        <a class="filme-principal" href="https://vimeo.com/1227528658" target="_blank" rel="noopener" data-film="PayFast explainer video" aria-label="Watch the PayFast explainer video, 1 minute 6">
+          <img src="assets/work/payfast-explainer.webp" alt="" width="640" height="360">
+          <span class="legenda-filme"><span>Main film · 1:06 · 16:9</span><span class="play">Watch</span></span>
+        </a>
+        <!-- Versões curtas 9:16: trocar cada cartão pelo pôster do corte correspondente (pendente) -->
+        <ul class="versoes" role="list" aria-label="Short versions">
+          <li class="versao"><strong>Staff app</strong><span>0:18 · 9:16</span></li>
+          <li class="versao"><strong>Avoid IRD penalties</strong><span>0:27 · 9:16</span></li>
+          <li class="versao"><strong>No manual exports</strong><span>0:20 · 9:16</span></li>
+          <li class="versao"><strong>Approved PAYE intermediary</strong><span>0:20 · 9:16</span></li>
+        </ul>
+      </div>
+      <figcaption class="legenda">PayFast, NZ payroll software: one main film and 4 short versions for vertical feeds.</figcaption>
+    </figure>
+
+    <div class="incluso-vision">
+      <h3>In every Vision film</h3>
+      <ul class="lista-incluso" role="list">
+        <li>One explainer film, 40 to 97 seconds<span>Script to final</span></li>
+        <li>Styleframes that set the look<span>Drawn for your product, never from a template</span></li>
+        <li>Voice-over, sound and licensed music<span>Cast for the market you sell in</span></li>
+        <li>Short versions for your ads<span>Cut from the film, for the channels you use</span></li>
+        <li>5 stills from the film<span>For posts, decks and your website</span></li>
+        <li>Your first month of ads included<span>Our Cadence service runs the film as ads, so it starts working straight away</span></li>
+      </ul>
+    </div>
+
+    <!-- Pacotes do site (/pricing), sem preço nesta versão da LP -->
+    <div class="pacotes">
+      <div class="pacotes-topo">
+        <h3>Three ways to cut it</h3>
+        <p class="apoio">Every package has the same film. What changes is how many versions you get for your ads.</p>
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela-pacotes">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">Good<small>Film + 2 short versions</small></th>
+              <th scope="col" class="destaque">Better<small>Recommended for ads</small></th>
+              <th scope="col">Best<small>Every feed + logo animation</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Explainer film</th><td>40 to 97 s</td><td class="destaque">40 to 97 s</td><td>40 to 97 s</td></tr>
+            <tr><th scope="row">Film formats</th><td>16:9</td><td class="destaque">16:9, 9:16, 4:5</td><td>16:9, 9:16, 4:5</td></tr>
+            <tr><th scope="row">Short versions</th><td>2, in 9:16</td><td class="destaque">6</td><td>6</td></tr>
+            <tr><th scope="row">Ad hook versions</th><td>—</td><td class="destaque">5</td><td>5</td></tr>
+            <tr><th scope="row">Logo animation</th><td>Add-on</td><td class="destaque">Add-on</td><td>Included</td></tr>
+            <tr><th scope="row">First month of ads</th><td>Included</td><td class="destaque">Included</td><td>Included</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pacotes-rodape">
+        <p>Not sure which one fits? Send your brief and we'll tell you which package suits your product, and what it costs.</p>
+        <a class="btn" href="#brief" data-cta="brief" data-cta-location="vision">Send your brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROCESSO ======================= -->
+<section class="processo" id="process" aria-labelledby="processo-titulo">
+  <div class="container">
+    <header class="secao-titulo">
+      <p class="rotulo">How it works</p>
+      <h2 id="processo-titulo">You see the film before it moves.</h2>
+      <p class="lede apoio">You approve each stage before we move on, with 2 revision rounds at each.</p>
+    </header>
+
+    <ol class="etapas" role="list">
+      <li class="etapa">
+        <div class="quadro roteiro" aria-hidden="true">Every day, billions of buying signals surge into an anonymous ocean of intent, one that's almost impossible to navigate.<br>Some are exploring.<br>Some are comparing.<br>Some are closer to a decision than you realise.</div>
+        <p class="etapa-num">01</p>
+        <h3>Message and script</h3>
+        <p>Written with you, approved before anything is drawn.</p>
+      </li>
+      <li class="etapa">
+        <div class="quadro"><img src="assets/process/moodboard.webp" alt="Styleframe for Pearl Diver" width="768" height="432"></div>
+        <p class="etapa-num">02</p>
+        <h3>Look and styleframes</h3>
+        <p>Still frames that set the look, drawn for your product rather than a template.</p>
+      </li>
+      <li class="etapa">
+        <div class="quadro"><img src="assets/process/storyboard.webp" alt="Storyboard frame for Pearl Diver" width="512" height="288"></div>
+        <p class="etapa-num">03</p>
+        <h3>Storyboard</h3>
+        <p>Every scene drawn, so you see the film before it moves.</p>
+      </li>
+      <li class="etapa">
+        <div class="quadro"><img src="assets/process/animation.webp" alt="Animation frame for Pearl Diver" width="512" height="288"></div>
+        <p class="etapa-num">04</p>
+        <h3>Animation</h3>
+        <p>Voice-over and licensed music. Then we cut it into short versions for your ads.</p>
+      </li>
+    </ol>
+
+    <div class="incluso">
+      <div class="item-incluso"><strong>2 revision rounds</strong><span>at each stage</span></div>
+      <div class="item-incluso"><strong>You own the film</strong><span>to use on any channel, with the music licensed</span></div>
+      <div class="item-incluso"><strong>About 6 weeks</strong><span>start to finish, depending on complexity and availability</span></div>
+    </div>
+
+    <div class="cta-meio">
+      <p>Got something complex to explain?</p>
+      <a class="btn" href="#brief" data-cta="brief" data-cta-location="mid">Send your brief</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TRABALHOS ======================= -->
+<section class="trabalhos escuro" id="work" aria-labelledby="trabalhos-titulo">
+  <div class="container">
+    <header class="secao-titulo">
+      <p class="rotulo">Work</p>
+      <h2 id="trabalhos-titulo">Explainer films for software brands.</h2>
+    </header>
+
+    <!-- Cada card abre o filme no Vimeo (IDs do site atual). Em produção: film_play no clique. -->
+    <ul class="trabalhos-grid" role="list">
+      <li class="trabalho"><a href="https://vimeo.com/1095642321" target="_blank" rel="noopener" data-film="Crossware explainer video"><img src="assets/work/crossware-explainer.webp" alt="" width="1280" height="720"><span class="legenda">Crossware · 2026 Telly Silver <span>1:18</span></span></a></li>
+      <li class="trabalho"><a href="https://vimeo.com/1157383980" target="_blank" rel="noopener" data-film="PurchasePlus explainer video"><img src="assets/work/purchaseplus-paperwork-beast.webp" alt="" width="640" height="360"><span class="legenda">PurchasePlus <span>1:04</span></span></a></li>
+      <li class="trabalho"><a href="https://vimeo.com/1018472094" target="_blank" rel="noopener" data-film="ProWorkflow explainer video"><img src="assets/work/proworkflow-explainer.webp" alt="" width="640" height="360"><span class="legenda">ProWorkflow <span>1:22</span></span></a></li>
+      <li class="trabalho"><a href="https://vimeo.com/1064125373" target="_blank" rel="noopener" data-film="EsseVault explainer video"><img src="assets/work/essevault-explainer.webp" alt="" width="640" height="360"><span class="legenda">EsseVault <span>1:08</span></span></a></li>
+      <li class="trabalho"><a href="https://vimeo.com/1185294684" target="_blank" rel="noopener" data-film="Pearl Diver explainer video"><img src="assets/work/pearl-diver-explainer.webp" alt="" width="640" height="360"><span class="legenda">Pearl Diver <span>1:20</span></span></a></li>
+      <li class="trabalho"><a href="https://vimeo.com/1173823212" target="_blank" rel="noopener" data-film="CS-VUE explainer video"><img src="assets/work/cs-vue-explainer.webp" alt="" width="640" height="360"><span class="legenda">CS-VUE <span>0:38</span></span></a></li>
+    </ul>
+
+    <p class="nota apoio">Tell us about your product in your brief and we can send you specific, relevant examples.</p>
+  </div>
+</section>
+
+<!-- ======================= FUNDADORES ======================= -->
+<section class="fundadores" id="founders" aria-labelledby="fundadores-titulo">
+  <div class="container">
+    <div class="colunas">
+      <div class="foto"><img src="assets/img/founders-greg-hannah.webp" alt="Greg Casagrande and Hannah Freeman-Greene, co-founders of MoveUp Studio" width="810" height="608"></div>
+      <div class="texto">
+        <p class="rotulo">About</p>
+        <h2 id="fundadores-titulo">You work with the founders.</h2>
+        <article class="pessoa">
+          <h3>Greg Casagrande</h3>
+          <p class="cargo">Co-founder, strategy and client relationships</p>
+          <p>Greg works out what your buyer needs to understand, and in what order, before we design anything. He looks after your account from your brief onwards.</p>
+        </article>
+        <article class="pessoa">
+          <h3>Hannah Freeman‑Greene</h3>
+          <p class="cargo">Co-founder, lead creative director</p>
+          <p>Hannah leads every project, so you deal with her from kick-off to final delivery. She worked in motion design at DDB and led production on our Telly-winning Crossware film.</p>
+        </article>
+        <p class="remoto">Based in Auckland, working with teams in New Zealand, Australia, the UK and the USA. Calls, feedback and sign-off all happen online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DEPOIMENTOS (Google, reais) ======================= -->
+<section class="depoimentos escuro" aria-labelledby="depoimentos-titulo">
+  <div class="container">
+    <div class="nota-google">
+      <h2 id="depoimentos-titulo" class="nota">5.0 <span class="estrelas" aria-label="five stars">★★★★★</span></h2>
+      <div>
+        <p class="apoio">from 42 Google reviews</p>
+        <a class="link-seta" href="https://search.google.com/local/reviews?placeid=ChIJr3nvZN4PgCoRjwsCoeiryOI" target="_blank" rel="noopener">Read our Google reviews →</a>
+      </div>
+    </div>
+    <ul class="depoimentos-lista" role="list">
+      <li class="depoimento">
+        <blockquote>“They did a fantastic job of animating based off our briefs to them… MoveUp created great assets for us that are converting customers already via our website and Youtube.”</blockquote>
+        <figcaption><div>Fraser Creighton<span>Google review</span></div><img src="assets/reviews/fraser-creighton.webp" alt="" width="44" height="44"></figcaption>
+      </li>
+      <li class="depoimento">
+        <blockquote>“The final videos don’t just explain our product - they tell our story in a way that connects with our audience.”</blockquote>
+        <figcaption><div>Gau Kurman<span>Google review</span></div><img src="assets/reviews/gau-kurman.webp" alt="" width="44" height="44"></figcaption>
+      </li>
+      <li class="depoimento">
+        <blockquote>“The results of the explainer videos they created for our business EsseVault are absolutely top-notch in quality.”</blockquote>
+        <figcaption><div>Jess Firth<span>Google review</span></div><img src="assets/reviews/jess-firth.webp" alt="" width="44" height="44"></figcaption>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="faq" id="faq" aria-labelledby="faq-titulo">
+  <div class="container">
+    <div class="colunas">
+      <header>
+        <p class="rotulo">Questions</p>
+        <h2 id="faq-titulo">Before you send your brief.</h2>
+      </header>
+      <div class="perguntas">
+        <details>
+          <summary>What is an explainer video?</summary>
+          <p>A short film that explains a product to people who have never heard of it. We animate it, with a script, voice-over and music.</p>
+        </details>
+        <details>
+          <summary>Who writes the script?</summary>
+          <p>We write it, from your brief and the kick-off call. You approve the script before anything is drawn. If you already have a script, send it with your brief and we build the film around it.</p>
+        </details>
+        <details>
+          <summary>How long does it take?</summary>
+          <p>About 6 weeks from start to finish, depending on complexity and our availability. You approve each stage before we move on, with 2 revision rounds at each.</p>
+        </details>
+        <details>
+          <summary>Can we get short versions for LinkedIn?</summary>
+          <p>Yes. We cut short versions and ads from your film for the channels you use. Some open on a hook of their own. Others play one part of the film.</p>
+        </details>
+        <details>
+          <summary>We're in Australia. Does that work?</summary>
+          <p>Yes. We work fully remote, so calls, feedback and sign-off all happen online. We shape the message for your market and cast a professional voice-over for it.</p>
+        </details>
+        <details>
+          <summary>Do we own the film?</summary>
+          <p>Yes. The finished film is yours to use on any channel, and we license the music for you.</p>
+        </details>
+        <details>
+          <summary>How much does a Vision film cost?</summary>
+          <p>There are three packages, set by how many versions you need for your ads. Send your brief and we'll tell you which one fits your product, and what it costs.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BRIEF (conversão) =======================
+     Único ponto de conversão da LP. Mesmo padrão do formulário de /contact-us:
+     mesmos campos, mesmos valores em "What are you after?" e campos ocultos de origem. -->
+<section class="brief escuro" id="brief" aria-labelledby="brief-titulo">
+  <div class="container">
+    <div class="colunas">
+      <div class="texto">
+        <p class="rotulo">Send your brief</p>
+        <h2 id="brief-titulo">Tell us what's hard to explain.</h2>
+        <p class="lede apoio">We'll tell you how we'd fix it. Your brief goes straight to Greg and Hannah, who founded MoveUp.</p>
+        <ol class="passos" role="list">
+          <li><span>01</span>Tell us what's hard to explain</li>
+          <li><span>02</span>Greg or Hannah reads your brief</li>
+          <li><span>03</span>We come back with how we'd fix it</li>
+        </ol>
+        <p class="direto apoio">Or reach us directly<br>
+          <a href="mailto:gregori@moveup.studio">gregori@moveup.studio</a><br>
+          <a href="mailto:hannah@moveup.studio">hannah@moveup.studio</a><br>
+          <a href="tel:+64224243805">+64 22 424 3805</a>
+        </p>
+      </div>
+
+      <div class="cartao-form">
+        <h3>Your brief</h3>
+        <!-- Demonstração: não envia. Em produção: Netlify Forms (como /contact-us); generate_lead só após resposta OK. -->
+        <form class="form-brief" name="brief" data-form-id="brief_form" novalidate>
+          <div class="campo metade">
+            <label for="f-nome">Your name</label>
+            <input id="f-nome" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="campo metade">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="campo metade">
+            <!-- Mesmos valores do site; vira o parâmetro product_interest -->
+            <label for="f-produto">What are you after?</label>
+            <select id="f-produto" name="product" required>
+              <option value="Vision" selected>Vision</option>
+              <option value="Cadence">Cadence</option>
+              <option value="Add-on">Add-on</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <div class="campo metade">
+            <label for="f-prazo">When do you need it?</label>
+            <select id="f-prazo" name="timeline" required>
+              <option value="" selected disabled>Choose one</option>
+              <option>In the next month</option>
+              <option>In 1 to 3 months</option>
+              <option>In 3 months or more</option>
+              <option>Just exploring</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-brief">What's hard to explain?</label>
+            <textarea id="f-brief" name="message" required placeholder="Your product, who buys it, and what they don't get yet"></textarea>
+          </div>
+
+          <!-- Campos ocultos de origem: precisam existir no HTML publicado (Netlify Forms).
+               Em produção quem preenche é o cta.js do site; aqui um script simples lê a URL. -->
+          <input type="hidden" name="utm_source">
+          <input type="hidden" name="utm_medium">
+          <input type="hidden" name="utm_campaign">
+          <input type="hidden" name="utm_content">
+          <input type="hidden" name="utm_term">
+          <input type="hidden" name="gclid">
+          <input type="hidden" name="gbraid">
+          <input type="hidden" name="wbraid">
+          <input type="hidden" name="fbclid">
+          <input type="hidden" name="li_fat_id">
+          <input type="hidden" name="landing_page">
+          <input type="hidden" name="lp_variant">
+
+          <button class="btn" type="submit" data-cta="brief_submit" data-cta-location="form">Send your brief</button>
+          <p class="form-nota">Your brief goes to Greg and Hannah.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= RODAPÉ ======================= -->
+<footer class="rodape">
+  <div class="container">
+    <div class="linhas">
+      <p class="apoio">Motion design from Auckland for software and tech brands.</p>
+      <div class="legal">
+        <span>©2026 MoveUp Studio, Auckland</span>
+        <a href="https://moveupstudio.co.nz/privacy-policy">Privacy</a>
+        <a href="https://www.linkedin.com/company/moveupstudio" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://vimeo.com/user214945100" target="_blank" rel="noopener">Vimeo</a>
+      </div>
+    </div>
+  </div>
+  <p class="wordmark" aria-hidden="true">MOVEUP</p>
+</footer>
+
+<script>
+/* 1. Variantes de hero por grupo de anúncio: ?v=explainer (padrão) | ?v=motion */
+const variantes = {
+  explainer: {
+    titulo: "Explainer videos for software and tech brands",
+    lede: "One film that shows what your product does, cut into short versions for your ads. Your buyers get it before the first call."
+  },
+  motion: {
+    titulo: "Motion design for software and tech brands",
+    lede: "One animated film, drawn for your brand and cut into short versions for your ads. Your buyers get the product before the first call."
+  }
+};
+const params = new URLSearchParams(location.search);
+const nomeVariante = variantes[params.get("v")] ? params.get("v") : "explainer";
+document.querySelector('[data-variante="titulo"]').textContent = variantes[nomeVariante].titulo;
+document.querySelector('[data-variante="lede"]').textContent = variantes[nomeVariante].lede;
+
+/* 2. Campos ocultos de origem — só demonstração; em produção o cta.js do site faz isso (com persistência). */
+const form = document.querySelector(".form-brief");
+["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","gbraid","wbraid","fbclid","li_fat_id"]
+  .forEach(k => { if (params.get(k)) form.elements[k].value = params.get(k); });
+form.elements.landing_page.value = location.pathname;
+form.elements.lp_variant.value = nomeVariante;
+
+/* 3. Estado de sucesso — só demonstração, nada é enviado.
+      Em produção: enviar, disparar generate_lead na resposta OK e, depois, o redirecionamento definido pela CSELF. */
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!form.reportValidity()) return;
+  form.parentElement.innerHTML = '<p class="sucesso" role="status">Thanks, your brief is in.<span>Greg or Hannah will read it and come back with how we\'d fix it.</span></p>';
+});
+</script>
+</body>
+</html>
