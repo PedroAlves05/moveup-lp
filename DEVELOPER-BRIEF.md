@@ -59,7 +59,7 @@ Written mobile-first, with `min-width: 768px` (tablet) and `min-width: 1025px` (
 | 8 | Reviews | Dark | 5.0 + 3 Google reviews | Real reviews, all about explainers |
 | 9 | FAQ | Light | Title · native `<details>` accordion | Answers taken from the Vision page |
 | 10 | Brief | Dark | Text + 3 steps + direct contacts (38%) · white form card (54%) | The only conversion point |
-| 11 | Footer | Light | One line · legal · wordmark | |
+| 11 | Footer | Light | One line · copyright · wordmark | No links |
 
 **CTAs:** every "Send your brief" scrolls to `#brief`. They are in the header, the hero, under the packages table and after the process. Each has `data-cta="brief"` and a `data-cta-location` (`header`, `hero`, `vision`, `mid`). The submit button has `data-cta-location="form"`.
 
