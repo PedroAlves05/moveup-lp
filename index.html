@@ -273,7 +273,7 @@ section{padding-block:var(--sec-y);position:relative}
    BRIEF — único ponto de conversão
    ========================================================= */
 .brief .colunas{display:flex;flex-direction:column;gap:var(--s-6)}
-.brief h2{font-size:var(--h-l);line-height:.95;max-width:12ch}
+.brief h2{font-size:var(--h-l);line-height:.95;text-wrap:balance}
 .brief .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.4;margin-top:var(--s-3);max-width:34ch}
 .passos{list-style:none;margin:var(--s-5) 0 0;padding:0;border-top:1px solid var(--line-dark)}
 .passos li{display:flex;gap:var(--s-2);padding:16px 0;border-bottom:1px solid var(--line-dark);font-size:18px;letter-spacing:-.01em}
@@ -302,6 +302,8 @@ section{padding-block:var(--sec-y);position:relative}
 }
 @media (min-width:1025px){
   .brief .colunas{flex-direction:row;justify-content:space-between;align-items:flex-start}
+  /* no desktop o título divide a linha com o formulário: menor, em 2 linhas */
+  .brief h2{font-size:clamp(40px,3.7vw,56px);line-height:.98}
   .brief .texto{flex:0 0 38%;position:sticky;top:calc(var(--nav-h) + var(--s-4))}
   .cartao-form{flex:0 0 54%}
 }
