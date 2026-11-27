@@ -4,7 +4,7 @@ Prototype: `index.html` (open it in a browser). It is a visual and structural re
 
 **Purpose:** destination for Google Ads search traffic in Australia, for **Vision only** (explainer films). It must load fast, match the search term in the headline and convert to **one action: a sent brief**. There is no Cal.com on this page. What happens after the form is sent (for example a redirect to booking) is out of scope for this version.
 
-**Core argument:** *Your buyers get it before the first call.* The hero states it; the Vision section proves it with a real example (PayFast: one main film + 4 short versions).
+**Core argument:** *Your buyers get it before the first call.* The hero states it; the Vision card shows what the client gets.
 
 **Production path:** `/lp/<name>` on moveupstudio.co.nz (for example `/lp/explainer-videos`), `noindex`, with the same scripts as the site (GTM loader, `tags.js` in `gtm` mode, `cta.js`). See the CSELF tagging strategy.
 
@@ -52,7 +52,7 @@ Written mobile-first, with `min-width: 768px` (tablet) and `min-width: 1025px` (
 | 1 | Header | Light, sticky | Logo · anchor nav (Vision, Process, Work, FAQ) · Send your brief | Nav hidden below 1025px; CTA stays |
 | 2 | Hero | Light | Text (42%) beside the Crossware film (53%) | Fits the first screen on desktop (`min-height: 100vh − nav − 100px`), so the logo strip peeks below. Checked at 1366×768, 1440×900, 1920×1080 and 390×844 |
 | 3 | Logos | Dark | Full-width infinite marquee | CSS only, 40s loop, pauses on hover, faded edges. List rendered twice; the copy is `aria-hidden`. Static with `prefers-reduced-motion` |
-| 4 | Vision | Light | PayFast example · "In every Vision film" list · packages table | Content from `/our-works/vision-explainer-videos` and `/pricing`. No prices in this version |
+| 4 | Vision | Light | One card: PayFast film still (55%) · name, short description, 4-row format list, CTA. Below it, "Where one film works": 3 text columns (website, sales calls, ads) | Content from `/our-works/vision-explainer-videos` and `/pricing`. No packages or prices on the LP |
 | 5 | How it works | White | 4 steps + 3 facts + mid-page CTA | Step names match the Vision page |
 | 6 | Work | Dark | 3 × 2 grid of explainer films, links to Vimeo | |
 | 7 | Founders | Light | Photo (sticky) · bios | |
@@ -120,8 +120,7 @@ All taken from moveupstudio.co.nz. The logo is a 367×240 PNG; an SVG would look
 
 ## Open items
 
-- [ ] **Short versions:** posters for the 4 PayFast short versions (9:16). The cards are labelled placeholders for now.
-- [ ] **Prices:** they are public on `/pricing` (Good / Better / Best). This LP leaves them out by decision. Adding them is a one-row change to the packages table.
+- [ ] **Prices and packages:** public on `/pricing` (Good / Better / Best). This LP leaves them out by decision; the FAQ says there are three packages.
 - [ ] **Award name:** confirm the exact wording ("2026 Telly Silver, B2B category").
 - [ ] **AspectPT claim** ("conversion doubled after the video"): use only with client approval.
 - [ ] **Client logos** (Xero, Samsung, Nokia, Volkswagen, TSB…): confirm each can appear in paid traffic.

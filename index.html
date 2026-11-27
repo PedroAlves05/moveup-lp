@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explainer Videos for Software &amp; Tech Brands | MoveUp Vision</title>
-<meta name="description" content="Explainer videos for software and tech brands: one film, 40 to 97 seconds, cut into short versions for your ads. Scripted with you, drawn for your brand. 2026 Telly Silver.">
+<meta name="description" content="Explainer videos for software and tech brands: one film, cut into short versions for your ads. Scripted with you, drawn for your brand. 2026 Telly Silver.">
 <!-- Protótipo de LP de campanha: fora do índice de busca (no site real, as LPs em /lp/ também são noindex). -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/logo-moveup-on-light.png">
@@ -141,57 +141,35 @@ section{padding-block:var(--sec-y);position:relative}
 /* =========================================================
    VISION — o produto
    ========================================================= */
-/* Exemplo real: filme principal + versões curtas (PayFast) */
-.exemplo{display:flex;flex-direction:column;gap:var(--s-2);margin:0}
-.exemplo-filmes{display:flex;flex-direction:column;gap:var(--s-2)}
-.filme-principal{position:relative;display:block;text-decoration:none;color:var(--white);background:var(--ink)}
-.filme-principal img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.versoes{display:flex;flex-wrap:wrap;gap:var(--s-1);list-style:none;margin:0;padding:0}
-.versao{flex:1 1 calc(50% - var(--s-1)/2);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-1);min-height:160px;padding:12px;
-  background:#0d1f17;color:var(--white);font-size:12px;line-height:1.3}
-.versao strong{font-weight:400;font-size:14px}
-.versao span{color:rgba(255,255,255,.6)}
-.exemplo .legenda{font-size:13px;color:var(--mid)}
-@media (min-width:768px){ .versoes{flex-wrap:nowrap} .versao{flex:1 1 0;min-height:220px} }
+/* Card único do Vision: imagem de um lado, nome + descrição + formatos + CTA do outro */
+.vision-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--alto)}
+.vision-card .midia{position:relative;display:block;color:var(--white);text-decoration:none;background:var(--ink)}
+.vision-card .midia img{width:100%;height:280px;object-fit:cover}
+.vision-card .info{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4) var(--s-3)}
+.produto-nome{font-size:13px;color:var(--mid)}
+.vision-card h3{font-size:var(--h-m);line-height:1.1}
+.formatos{list-style:none;margin:0;padding:0;border-top:1px solid var(--alto)}
+.formatos li{display:flex;justify-content:space-between;gap:var(--s-2);padding:12px 0;border-bottom:1px solid var(--alto);font-size:15px}
+.formatos li span{color:var(--mid);text-align:right}
+.usos{margin-top:var(--s-6)}
+.usos > p{font-size:13px;color:var(--mid);margin-bottom:var(--s-3)}
+.usos ol{display:flex;flex-direction:column;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.uso{flex:1 1 0;display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-3) 0;border-bottom:1px solid var(--alto)}
+.uso .num{font-size:13px;color:var(--mid)}
+.uso h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.uso p{font-size:15px;color:var(--mid);max-width:34ch}
+@media (min-width:768px){ .vision-card .info{padding:var(--s-4)} }
 @media (min-width:1025px){
-  .exemplo-filmes{flex-direction:row;align-items:stretch}
-  .filme-principal{flex:0 0 58%}
-  .versoes{flex:1}
-  .versao{min-height:0}
+  .usos ol{flex-direction:row}
+  .uso{border-bottom:0;padding-right:var(--s-4)}
+  .uso + .uso{padding-left:var(--s-4);border-left:1px solid var(--alto)}
 }
-
-/* O que vem em todo filme */
-.incluso-vision{display:flex;flex-direction:column;gap:var(--s-5);margin-top:var(--s-7)}
-.incluso-vision h3{font-size:var(--h-m);line-height:1.1;max-width:14ch}
-.lista-incluso{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.lista-incluso li{flex:1 1 100%;padding:var(--s-2) 0;border-bottom:1px solid var(--alto);font-size:17px}
-.lista-incluso li span{display:block;font-size:14px;color:var(--mid)}
-@media (min-width:768px){ .lista-incluso li{flex:1 1 50%} .lista-incluso li:nth-child(odd){padding-right:var(--s-3)} }
 @media (min-width:1025px){
-  .incluso-vision{flex-direction:row;justify-content:space-between}
-  .incluso-vision > h3{flex:0 0 30%}
-  .lista-incluso{flex:0 0 64%}
+  .vision-card{flex-direction:row}
+  .vision-card .midia{flex:0 0 55%}
+  .vision-card .midia img{height:100%;min-height:460px}
+  .vision-card .info{flex:1;padding:var(--s-5);justify-content:center}
 }
-
-/* Pacotes (sem preço) */
-.pacotes{margin-top:var(--s-7)}
-.pacotes-topo{display:flex;flex-direction:column;gap:var(--s-2);margin-bottom:var(--s-4)}
-.pacotes-topo h3{font-size:var(--h-m);line-height:1.1}
-.tabela-rolagem{overflow-x:auto}
-.tabela-pacotes{width:100%;border-collapse:collapse;background:var(--white);font-size:13px}
-.tabela-pacotes th,.tabela-pacotes td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--alto);vertical-align:top}
-.tabela-pacotes thead th{font-weight:400;font-size:18px;letter-spacing:-.02em;border-bottom:1px solid var(--ink)}
-.tabela-pacotes thead th small{display:block;font-size:12px;letter-spacing:0;color:var(--mid);margin-top:4px}
-.tabela-pacotes tbody th{font-weight:400;color:var(--mid)}
-.tabela-pacotes .destaque{background:#FAFAFA}
-.pacotes-rodape{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-4)}
-.pacotes-rodape p{font-size:15px;color:var(--mid);max-width:52ch}
-@media (min-width:768px){
-  .tabela-pacotes{font-size:15px}
-  .tabela-pacotes th,.tabela-pacotes td{padding:14px 16px}
-  .tabela-pacotes thead th{font-size:22px}
-}
-@media (min-width:1025px){ .pacotes-rodape{flex-direction:row;justify-content:space-between;align-items:center} }
 
 /* =========================================================
    PROCESSO
@@ -448,75 +426,42 @@ section{padding-block:var(--sec-y);position:relative}
 </section>
 
 <!-- ======================= VISION =======================
-     O produto da página. Conteúdo da página /our-works/vision-explainer-videos e de /pricing. -->
+     O produto da página, num card só. Conteúdo de /our-works/vision-explainer-videos e /pricing. -->
 <section class="vision" id="vision" aria-labelledby="vision-titulo">
   <div class="container">
     <header class="secao-titulo">
       <p class="rotulo">Vision</p>
       <h2 id="vision-titulo">One film, cut for every feed.</h2>
-      <p class="lede apoio">Your team explains the product on every sales call. We draw the problem first, then show your real screens solving it. Then we cut the film into short versions for your ads.</p>
     </header>
 
-    <!-- Exemplo real: PayFast, filme principal + 4 versões curtas -->
-    <figure class="exemplo">
-      <div class="exemplo-filmes">
-        <a class="filme-principal" href="https://vimeo.com/1227528658" target="_blank" rel="noopener" data-film="PayFast explainer video" aria-label="Watch the PayFast explainer video, 1 minute 6">
-          <img src="assets/work/payfast-explainer.webp" alt="" width="640" height="360">
-          <span class="legenda-filme"><span>Main film · 1:06 · 16:9</span><span class="play">Watch</span></span>
-        </a>
-        <!-- Versões curtas 9:16: trocar cada cartão pelo pôster do corte correspondente (pendente) -->
-        <ul class="versoes" role="list" aria-label="Short versions">
-          <li class="versao"><strong>Staff app</strong><span>0:18 · 9:16</span></li>
-          <li class="versao"><strong>Avoid IRD penalties</strong><span>0:27 · 9:16</span></li>
-          <li class="versao"><strong>No manual exports</strong><span>0:20 · 9:16</span></li>
-          <li class="versao"><strong>Approved PAYE intermediary</strong><span>0:20 · 9:16</span></li>
+    <article class="vision-card">
+      <!-- Imagem: frame do filme da PayFast; o clique abre o filme no Vimeo -->
+      <a class="midia" href="https://vimeo.com/1227528658" target="_blank" rel="noopener" data-film="PayFast explainer video" aria-label="Watch the PayFast explainer video, 1 minute 6">
+        <img src="assets/work/payfast-explainer.webp" alt="" width="640" height="360">
+        <span class="legenda-filme"><span>PayFast explainer video · 1:06</span><span class="play">Watch</span></span>
+      </a>
+      <div class="info">
+        <p class="produto-nome">Vision</p>
+        <h3>Explainer films for complex products</h3>
+        <p class="apoio">We draw the problem first, then show your real screens solving it. Then we cut the film into short versions for your ads.</p>
+        <ul class="formatos" role="list">
+          <li>Explainer film <span>script to final</span></li>
+          <li>Short versions for ads <span>9:16 and 4:5</span></li>
+          <li>Voice-over and music <span>licensed</span></li>
+          <li>First month of ads <span>included</span></li>
         </ul>
+        <div class="acoes"><a class="btn" href="#brief" data-cta="brief" data-cta-location="vision">Send your brief</a></div>
       </div>
-      <figcaption class="legenda">PayFast, NZ payroll software: one main film and 4 short versions for vertical feeds.</figcaption>
-    </figure>
+    </article>
 
-    <div class="incluso-vision">
-      <h3>In every Vision film</h3>
-      <ul class="lista-incluso" role="list">
-        <li>One explainer film, 40 to 97 seconds<span>Script to final</span></li>
-        <li>Styleframes that set the look<span>Drawn for your product, never from a template</span></li>
-        <li>Voice-over, sound and licensed music<span>Cast for the market you sell in</span></li>
-        <li>Short versions for your ads<span>Cut from the film, for the channels you use</span></li>
-        <li>5 stills from the film<span>For posts, decks and your website</span></li>
-        <li>Your first month of ads included<span>Our Cadence service runs the film as ads, so it starts working straight away</span></li>
-      </ul>
-    </div>
-
-    <!-- Pacotes do site (/pricing), sem preço nesta versão da LP -->
-    <div class="pacotes">
-      <div class="pacotes-topo">
-        <h3>Three ways to cut it</h3>
-        <p class="apoio">Every package has the same film. What changes is how many versions you get for your ads.</p>
-      </div>
-      <div class="tabela-rolagem">
-        <table class="tabela-pacotes">
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col">Good<small>Film + 2 short versions</small></th>
-              <th scope="col" class="destaque">Better<small>Recommended for ads</small></th>
-              <th scope="col">Best<small>Every feed + logo animation</small></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Explainer film</th><td>40 to 97 s</td><td class="destaque">40 to 97 s</td><td>40 to 97 s</td></tr>
-            <tr><th scope="row">Film formats</th><td>16:9</td><td class="destaque">16:9, 9:16, 4:5</td><td>16:9, 9:16, 4:5</td></tr>
-            <tr><th scope="row">Short versions</th><td>2, in 9:16</td><td class="destaque">6</td><td>6</td></tr>
-            <tr><th scope="row">Ad hook versions</th><td>—</td><td class="destaque">5</td><td>5</td></tr>
-            <tr><th scope="row">Logo animation</th><td>Add-on</td><td class="destaque">Add-on</td><td>Included</td></tr>
-            <tr><th scope="row">First month of ads</th><td>Included</td><td class="destaque">Included</td><td>Included</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="pacotes-rodape">
-        <p>Not sure which one fits? Send your brief and we'll tell you which package suits your product, and what it costs.</p>
-        <a class="btn" href="#brief" data-cta="brief" data-cta-location="vision">Send your brief</a>
-      </div>
+    <!-- Onde o filme trabalha: três usos, só texto (argumentos da página do Vision) -->
+    <div class="usos">
+      <p>Where one film works</p>
+      <ol role="list">
+        <li class="uso"><span class="num">01</span><h3>On your website</h3><p>Visitors see what the product does in under two minutes, so buyers get it before the first call.</p></li>
+        <li class="uso"><span class="num">02</span><h3>In sales calls</h3><p>Your team explains the product on every call. The film explains it the same way, every time.</p></li>
+        <li class="uso"><span class="num">03</span><h3>In your ads</h3><p>Short versions cut from the film for LinkedIn, Meta and YouTube, with your first month of ads included.</p></li>
+      </ol>
     </div>
   </div>
 </section>
