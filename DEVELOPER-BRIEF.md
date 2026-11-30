@@ -2,11 +2,11 @@
 
 Prototype: `index.html` (open it in a browser). It is a visual and structural reference for the Google Ads landing page, not production code. The form does not submit and there are no tags in it.
 
-**Purpose:** destination for Google Ads search traffic in Australia, for **Vision only** (explainer films). It must load fast, match the search term in the headline and convert to **one action: a sent brief**. There is no Cal.com on this page. What happens after the form is sent (for example a redirect to booking) is out of scope for this version.
+**Purpose:** destination for Google Ads search traffic in Australia, for **Vision only** (explainer films). It must load fast, match the search term in the headline and convert to **one action: a sent brief**. There is no Cal.com on this page: booking comes after the brief, on a thank-you page (see [After the form](#after-the-form-thank-you-page)).
 
 **Core argument:** *Your buyers get it before the first call.* The hero states it; the Vision card shows what the client gets.
 
-**Production path:** `/lp/<name>` on moveupstudio.co.nz (for example `/lp/explainer-videos`), `noindex`, with the same scripts as the site (GTM loader, `tags.js` in `gtm` mode, `cta.js`). See the CSELF tagging strategy.
+**Production path:** `/lp/<name>` on moveupstudio.co.nz (for example `/lp/explainer-videos`), marked `noindex`. It loads the same scripts as the rest of the site (the GTM loader, `tags.js` and `cta.js`), so tags, cookies and the visitor's source (UTMs, gclid) carry over without extra set-up.
 
 ## Tokens
 
@@ -43,7 +43,7 @@ Prototype: `index.html` (open it in a browser). It is a visual and structural re
 
 ## Breakpoints
 
-Written mobile-first, with `min-width: 768px` (tablet) and `min-width: 1025px` (desktop) only. The layout is Flexbox throughout; the packages block is a real `<table>`.
+Written mobile-first, with `min-width: 768px` (tablet) and `min-width: 1025px` (desktop) only. The layout is Flexbox throughout.
 
 ## Sections
 
@@ -61,7 +61,7 @@ Written mobile-first, with `min-width: 768px` (tablet) and `min-width: 1025px` (
 | 10 | Brief | Dark | Text + 3 steps + direct contacts (38%) · white form card (54%) | The only conversion point |
 | 11 | Footer | Light | One line · copyright · wordmark | No links |
 
-**CTAs:** every "Send your brief" scrolls to `#brief`. They are in the header, the hero, under the packages table and after the process. Each has `data-cta="brief"` and a `data-cta-location` (`header`, `hero`, `vision`, `mid`). The submit button has `data-cta-location="form"`.
+**CTAs:** every "Send your brief" scrolls to `#brief`. They are in the header, the hero, the Vision card and after the process. Each has `data-cta="brief"` and a `data-cta-location` (`header`, `hero`, `vision`, `mid`). The submit button has `data-cta-location="form"`.
 
 ## Hero variants (one per ad group)
 
@@ -97,6 +97,18 @@ In production, `cta.js` fills the hidden fields. The prototype only reads the UR
 - `film_play` on clicks on the hero film, the PayFast film and the work cards (they carry `data-film`).
 - `faq_click` comes from the GTM, through `<summary>`.
 
+## After the form: thank-you page
+
+After Netlify answers OK, fire `generate_lead`, then send the visitor to a thank-you page (for example `/lp/<name>/thanks`, also `noindex`).
+
+| Element | Content |
+|---|---|
+| Confirmation | Short line that the brief is with Greg and Hannah |
+| Next step | "Book a call with the founders": a 30-minute call |
+| Booking | The founders' Cal.com calendar (`clarity-call`), **embedded** on the page as on `/contact-us`, not opened in a new tab, so `booked_call` is measured and the booking keeps the UTMs and gclid |
+
+The prototype does not redirect: it shows a short thank-you message in place of the form.
+
 ## Performance
 
 - No WebGL or scroll-driven animation. The only motion is the hero fade-up and the logo marquee; both respect `prefers-reduced-motion`.
@@ -125,4 +137,4 @@ All taken from moveupstudio.co.nz. The logo is a 367×240 PNG; an SVG would look
 - [ ] **AspectPT claim** ("conversion doubled after the video"): use only with client approval.
 - [ ] **Client logos** (Xero, Samsung, Nokia, Volkswagen, TSB…): confirm each can appear in paid traffic.
 - [ ] **"About 6 weeks":** comes from the home page. Confirm it still holds for the new packages.
-- [ ] **After the form:** decide what happens after a brief is sent (thank-you state, redirect or booking).
+- [ ] **Thank-you page:** confirm its URL and the exact wording.
