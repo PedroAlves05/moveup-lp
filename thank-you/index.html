@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanks, your brief is in | MoveUp Studio</title>
+<meta name="description" content="Your brief is with Greg and Hannah. Book a 30-minute call while you wait.">
+<!-- Protótipo de LP de campanha: fora do índice de busca (no site real, as LPs em /lp/ também são noindex). -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/img/logo-moveup-on-light.png">
+<!--
+  PROTÓTIPO — MoveUp Studio · Página de thank-you (depois do envio do brief em qualquer LP)
+  Referência visual e estrutural para o desenvolvedor do cliente. Não é código de produção:
+  o formulário não envia e não há tags. Ver DEVELOPER-BRIEF.md.
+-->
+<style>
+/* =========================================================
+   FONTES — arquivos do site atual (moveupstudio.co.nz)
+   ========================================================= */
+@font-face{font-family:"General Sans";src:url("../assets/fonts/general-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"General Sans";src:url("../assets/fonts/general-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"TGS Perfect Condensed";src:url("../assets/fonts/tgs-perfect-condensed-700.woff") format("woff");font-weight:700;font-display:swap}
+
+/* =========================================================
+   TOKENS — cores e escala do site atual
+   ========================================================= */
+:root{
+  --concrete:#F2F2F2; --ink:#000000; --white:#FFFFFF; --mid:#6B6B6B; --alto:#D9D9D9;
+  --line-dark:rgba(255,255,255,.16); --gold:#C79744; --teal:#76CDDA;
+  --face:"General Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --big:"TGS Perfect Condensed","Arial Narrow",Impact,sans-serif;
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:32px; --s-5:48px; --s-6:64px; --s-7:80px;
+  --sec-y:64px; --pad-x:20px; --maxw:1320px; --nav-h:64px;
+  --h-hero:clamp(40px,4.8vw,72px);
+  --h-l:clamp(36px,5.2vw,80px);
+  --h-m:clamp(24px,2.4vw,36px);
+  --track:-.045em;
+}
+@media (min-width:768px){ :root{ --sec-y:96px; --pad-x:32px; } }
+@media (min-width:1025px){ :root{ --sec-y:128px; --pad-x:40px; } }
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--face);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:400;letter-spacing:var(--track);margin:0}
+p{margin:0}
+.container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad-x);position:relative}
+section{padding-block:var(--sec-y);position:relative}
+.escuro{background:var(--ink);color:var(--white)}
+.escuro .apoio{color:rgba(255,255,255,.62)}
+.apoio{color:var(--mid)}
+
+/* Fios de coluna aparentes — assinatura do site atual */
+.linhas-grid{position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:difference;opacity:.1}
+.linhas-grid .container{height:100%;display:flex}
+.linhas-grid span{flex:1;border-left:1px solid #fff}
+.linhas-grid span:last-child{border-right:1px solid #fff}
+.linhas-grid span:nth-child(n+3){display:none}
+@media (min-width:768px){ .linhas-grid span:nth-child(n+3){display:block} .linhas-grid span:nth-child(n+5){display:none} }
+@media (min-width:1025px){ .linhas-grid span:nth-child(n+5){display:block} }
+
+.rotulo{display:flex;align-items:center;gap:var(--s-1);font-size:13px;color:var(--mid);margin-bottom:var(--s-3)}
+.rotulo::before{content:"";width:6px;height:6px;background:currentColor}
+.escuro .rotulo{color:rgba(255,255,255,.62)}
+
+/* =========================================================
+   BOTÕES — retos, sem raio
+   ========================================================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;
+  background:var(--ink);color:var(--concrete);font:600 15px/1 var(--face);text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.escuro .btn{background:var(--white);color:var(--ink);border-color:var(--white)}
+.escuro .btn:hover{background:transparent;color:var(--white)}
+.link-seta{display:inline-flex;align-items:center;gap:8px;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.link-seta:hover{text-decoration-thickness:2px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.topo{position:sticky;top:0;z-index:20;background:var(--concrete);border-bottom:1px solid var(--alto)}
+.topo .container{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.topo .logo img{height:36px;width:auto}
+.topo nav{display:none}
+.topo nav ul{display:flex;gap:var(--s-4);list-style:none;margin:0;padding:0}
+.topo nav a{font-size:14px;text-decoration:none;color:var(--mid)}
+.topo nav a:hover{color:var(--ink)}
+.topo .btn{min-height:40px;padding:10px 18px;font-size:14px}
+@media (min-width:1025px){ .topo nav{display:block} }
+
+/* =========================================================
+   HERO — cabe na primeira tela: texto e filme lado a lado no desktop
+   ========================================================= */
+.hero{padding-block:var(--s-5)}
+.hero .container{display:flex;flex-direction:column;gap:var(--s-5)}
+.hero-texto{display:flex;flex-direction:column;gap:var(--s-3)}
+.hero .local{font-size:13px;color:var(--mid)}
+.hero h1{font-size:var(--h-hero);line-height:.95;max-width:13ch}
+.hero .lede{font-size:clamp(17px,1.4vw,21px);line-height:1.4;max-width:36ch}
+.hero .acoes{margin-top:var(--s-1)}
+.hero-filme{position:relative;display:block;text-decoration:none;color:var(--white);background:var(--ink)}
+.hero-filme video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.legenda-filme{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-2);padding:var(--s-2);
+  background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:13px}
+.play{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.play::before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+@media (min-width:1025px){
+  /* deixa ~100px da faixa de logos aparecer na primeira tela */
+  .hero{min-height:calc(100vh - var(--nav-h) - 100px);display:flex;align-items:center;padding-block:var(--s-5)}
+  .hero > .container{flex-direction:row;align-items:center;justify-content:space-between}
+  .hero-texto{flex:0 0 42%}
+  .hero-filme{flex:0 0 53%}
+}
+
+/* =========================================================
+   LOGOS — carrossel infinito
+   ========================================================= */
+.marcas{padding-block:var(--s-6)}
+.marcas p{font-size:13px;margin-bottom:var(--s-4)}
+.carrossel{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.carrossel-trilha{display:flex;width:max-content;animation:rolar 40s linear infinite}
+.carrossel:hover .carrossel-trilha{animation-play-state:paused}
+.carrossel ul{display:flex;align-items:center;gap:var(--s-6);list-style:none;margin:0;padding:0 var(--s-6) 0 0}
+.carrossel img{height:22px;width:auto;opacity:.85}
+.carrossel img.logo-alto{height:34px}
+@keyframes rolar{to{transform:translateX(-50%)}}
+@media (min-width:1025px){ .carrossel ul{gap:var(--s-7);padding-right:var(--s-7)} .carrossel img{height:28px} .carrossel img.logo-alto{height:42px} }
+
+/* =========================================================
+   TÍTULO DE SEÇÃO
+   ========================================================= */
+.secao-titulo{display:flex;flex-direction:column;gap:var(--s-2);margin-bottom:var(--s-6)}
+.secao-titulo h2{font-size:var(--h-l);line-height:.95;max-width:16ch}
+.secao-titulo .lede{font-size:18px;max-width:52ch}
+
+/* =========================================================
+   VISION — o produto
+   ========================================================= */
+/* Card único do Vision: imagem de um lado, nome + descrição + formatos + CTA do outro */
+.vision-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--alto)}
+.vision-card .midia{position:relative;display:block;color:var(--white);text-decoration:none;background:var(--ink)}
+.vision-card .midia img{width:100%;height:280px;object-fit:cover}
+.vision-card .info{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4) var(--s-3)}
+.produto-nome{font-size:13px;color:var(--mid)}
+.vision-card h3{font-size:var(--h-m);line-height:1.1}
+.formatos{list-style:none;margin:0;padding:0;border-top:1px solid var(--alto)}
+.formatos li{display:flex;justify-content:space-between;gap:var(--s-2);padding:12px 0;border-bottom:1px solid var(--alto);font-size:15px}
+.formatos li span{color:var(--mid);text-align:right}
+.usos{margin-top:var(--s-6)}
+.usos > p{font-size:13px;color:var(--mid);margin-bottom:var(--s-3)}
+.usos ol{display:flex;flex-direction:column;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.uso{flex:1 1 0;display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-3) 0;border-bottom:1px solid var(--alto)}
+.uso .num{font-size:13px;color:var(--mid)}
+.uso h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.uso p{font-size:15px;color:var(--mid);max-width:34ch}
+@media (min-width:768px){ .vision-card .info{padding:var(--s-4)} }
+@media (min-width:1025px){
+  .usos ol{flex-direction:row}
+  .uso{border-bottom:0;padding-right:var(--s-4)}
+  .uso + .uso{padding-left:var(--s-4);border-left:1px solid var(--alto)}
+}
+@media (min-width:1025px){
+  .vision-card{flex-direction:row}
+  .vision-card .midia{flex:0 0 55%}
+  .vision-card .midia img{height:100%;min-height:460px}
+  .vision-card .info{flex:1;padding:var(--s-5);justify-content:center}
+}
+
+/* =========================================================
+   PROCESSO
+   ========================================================= */
+.processo{background:var(--white)}
+.etapas{display:flex;flex-direction:column;gap:var(--s-4);list-style:none;margin:0;padding:0}
+.etapa{display:flex;flex-direction:column;gap:var(--s-2)}
+.etapa .quadro{height:200px;border:1px solid var(--alto);background:var(--concrete);overflow:hidden}
+.etapa .quadro img{width:100%;height:100%;object-fit:cover}
+.etapa .roteiro{padding:var(--s-3);font-size:12px;line-height:1.6;color:#333;background:var(--white)}
+.etapa-num{font-size:13px;color:var(--mid)}
+.etapa h3{font-size:28px;line-height:1.1}
+.etapa p{font-size:15px;color:var(--mid);max-width:32ch}
+.incluso{display:flex;flex-direction:column;margin-top:var(--s-6);border-top:1px solid var(--ink)}
+.item-incluso{flex:1;padding:var(--s-3) 0;border-bottom:1px solid var(--alto)}
+.item-incluso strong{display:block;font-weight:400;font-size:var(--h-m);letter-spacing:-.03em;line-height:1.1}
+.item-incluso span{font-size:14px;color:var(--mid)}
+.cta-meio{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-6)}
+.cta-meio p{font-size:var(--h-m);letter-spacing:-.03em;line-height:1.15;max-width:22ch}
+@media (min-width:768px){
+  .etapas{flex-direction:row;flex-wrap:wrap}
+  .etapa{flex:1 1 calc(50% - var(--s-4))}
+}
+@media (min-width:1025px){
+  .etapa{flex:1 1 0}
+  .incluso{flex-direction:row}
+  .item-incluso{border-bottom:0;padding-right:var(--s-3)}
+  .item-incluso + .item-incluso{padding-left:var(--s-3);border-left:1px solid var(--alto)}
+  .cta-meio{flex-direction:row;align-items:center;justify-content:space-between}
+}
+
+/* =========================================================
+   TRABALHOS
+   ========================================================= */
+.trabalhos-grid{display:flex;flex-wrap:wrap;gap:var(--s-5) var(--s-3);list-style:none;margin:0;padding:0}
+.trabalho{flex:1 1 100%}
+.trabalho a{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.trabalho img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:opacity .2s}
+.trabalho a:hover img{opacity:.8}
+.trabalho .legenda{display:flex;justify-content:space-between;gap:var(--s-2);font-size:14px;border-top:1px solid var(--line-dark);padding-top:12px}
+.trabalho .legenda span{color:rgba(255,255,255,.55)}
+.trabalhos .nota{margin-top:var(--s-6);font-size:18px;max-width:46ch}
+@media (min-width:768px){ .trabalho{flex:1 1 calc(50% - var(--s-3))} }
+@media (min-width:1025px){ .trabalho{flex:0 1 calc(33.333% - var(--s-3)*2/3)} }
+
+/* =========================================================
+   FUNDADORES
+   ========================================================= */
+.fundadores .colunas{display:flex;flex-direction:column;gap:var(--s-5)}
+.fundadores .foto img{width:100%;height:auto}
+.fundadores h2{font-size:var(--h-l);line-height:.95;margin-bottom:var(--s-5)}
+.pessoa{padding:var(--s-3) 0;border-top:1px solid var(--alto)}
+.pessoa h3{font-size:22px;letter-spacing:-.02em}
+.pessoa .cargo{font-size:13px;color:var(--mid);margin:2px 0 var(--s-2)}
+.pessoa p{font-size:15px;max-width:52ch}
+.remoto{margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px solid var(--alto);font-size:15px;color:var(--mid)}
+@media (min-width:1025px){
+  .fundadores .colunas{flex-direction:row;align-items:flex-start}
+  .fundadores .foto{flex:0 0 46%;position:sticky;top:calc(var(--nav-h) + var(--s-4))}
+  .fundadores .texto{flex:1;padding-left:var(--s-5)}
+}
+
+/* =========================================================
+   DEPOIMENTOS
+   ========================================================= */
+.nota-google{display:flex;flex-direction:column;gap:var(--s-2);margin-bottom:var(--s-6)}
+.nota-google .nota{font-size:var(--h-l);letter-spacing:var(--track);line-height:.9}
+.nota-google .nota .estrelas{font-size:22px;letter-spacing:.1em;color:var(--gold);vertical-align:top}
+.depoimentos-lista{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+.depoimento{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-4);padding:var(--s-4) 0;border-top:1px solid var(--line-dark)}
+.depoimento blockquote{margin:0;font-size:19px;line-height:1.4}
+.depoimento figcaption{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.depoimento figcaption span{display:block;color:rgba(255,255,255,.55)}
+.depoimento img{width:44px;height:44px;object-fit:cover;filter:grayscale(1)}
+@media (min-width:1025px){
+  .nota-google{flex-direction:row;justify-content:space-between;align-items:flex-end}
+  .depoimentos-lista{flex-direction:row}
+  .depoimento{flex:1 1 0;padding:var(--s-4) var(--s-4) 0 0}
+  .depoimento + .depoimento{padding-left:var(--s-4);border-left:1px solid var(--line-dark)}
+}
+
+/* =========================================================
+   FAQ — <details> nativo (o GTM mede faq_click pelo <summary>)
+   ========================================================= */
+.faq .colunas{display:flex;flex-direction:column;gap:var(--s-5)}
+.faq h2{font-size:var(--h-l);line-height:.95}
+.perguntas{border-top:1px solid var(--ink)}
+.perguntas details{border-bottom:1px solid var(--alto)}
+.perguntas summary{display:flex;justify-content:space-between;gap:var(--s-2);padding:var(--s-3) 0;font-size:20px;letter-spacing:-.01em;cursor:pointer;list-style:none}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font-size:24px;line-height:1}
+.perguntas details[open] summary::after{content:"\2212"}
+.perguntas details p{padding:0 0 var(--s-3);font-size:16px;color:var(--mid);max-width:60ch}
+@media (min-width:1025px){
+  .faq .colunas{flex-direction:row}
+  .faq .colunas > header{flex:0 0 36%}
+  .perguntas{flex:1}
+}
+
+/* =========================================================
+   BRIEF — único ponto de conversão
+   ========================================================= */
+.brief .colunas{display:flex;flex-direction:column;gap:var(--s-6)}
+.brief h2{font-size:var(--h-l);line-height:.95;text-wrap:balance}
+.brief .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.4;margin-top:var(--s-3);max-width:34ch}
+.passos{list-style:none;margin:var(--s-5) 0 0;padding:0;border-top:1px solid var(--line-dark)}
+.passos li{display:flex;gap:var(--s-2);padding:16px 0;border-bottom:1px solid var(--line-dark);font-size:18px;letter-spacing:-.01em}
+.passos li span{color:rgba(255,255,255,.55);font-size:13px;min-width:24px;padding-top:4px}
+.direto{margin-top:var(--s-5);font-size:14px;line-height:1.7}
+.direto a{text-decoration:none}
+.direto a:hover{text-decoration:underline}
+.cartao-form{background:var(--white);color:var(--ink);padding:var(--s-4) var(--s-3)}
+.cartao-form h3{font-size:var(--h-m);line-height:1.1;margin-bottom:var(--s-4)}
+.form-brief{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.campo{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:13px;color:var(--mid)}
+.campo input,.campo select,.campo textarea{width:100%;font:16px var(--face);color:var(--ink);background:var(--white);border:1px solid var(--alto);border-radius:0;padding:12px 14px;min-height:48px}
+.campo textarea{min-height:130px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
+.form-brief .btn{flex:1 1 100%}
+/* o cartão do formulário é branco dentro de seção escura: botão volta a ser preto */
+.escuro .cartao-form .btn{background:var(--ink);color:var(--concrete);border-color:var(--ink)}
+.escuro .cartao-form .btn:hover{background:transparent;color:var(--ink)}
+.form-nota{flex:1 1 100%;font-size:13px;color:var(--mid);text-align:center}
+.sucesso{font-size:var(--h-m);letter-spacing:-.03em;line-height:1.15}
+.sucesso span{display:block;margin-top:var(--s-2);font-size:16px;letter-spacing:0;color:var(--mid)}
+@media (min-width:768px){
+  .campo.metade{flex:1 1 calc(50% - var(--s-3))}
+  .cartao-form{padding:var(--s-5)}
+}
+@media (min-width:1025px){
+  .brief .colunas{flex-direction:row;justify-content:space-between;align-items:flex-start}
+  /* no desktop o título divide a linha com o formulário: menor, em 2 linhas */
+  .brief h2{font-size:clamp(40px,3.7vw,56px);line-height:.98}
+  .brief .texto{flex:0 0 38%;position:sticky;top:calc(var(--nav-h) + var(--s-4))}
+  .cartao-form{flex:0 0 54%}
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape{background:var(--concrete);padding-top:var(--s-6);overflow:hidden;border-top:1px solid var(--alto)}
+.rodape .linhas{display:flex;flex-direction:column;gap:var(--s-4);font-size:14px}
+.rodape .linhas a{text-decoration:none}
+.rodape .linhas a:hover{text-decoration:underline}
+.rodape .contato{display:flex;flex-direction:column;gap:4px}
+.rodape .legal{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-3);color:var(--mid);font-size:13px}
+.wordmark{font:700 38vw/0.86 var(--big);letter-spacing:-.01em;text-align:center;margin:var(--s-6) 0 0;padding-bottom:1vw;
+  background:#0b2a30 url("../assets/video/wordmark-fill-poster.webp") center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+@media (min-width:1025px){ .rodape .linhas{flex-direction:row;justify-content:space-between;align-items:flex-end} }
+
+
+/* =========================================================
+   THANK-YOU
+   ========================================================= */
+.obrigado{padding-block:var(--s-6) var(--sec-y)}
+.obrigado .colunas{display:flex;flex-direction:column;gap:var(--s-6)}
+.obrigado h1{font-size:clamp(38px,4.6vw,68px);line-height:.98;max-width:15ch}
+.obrigado .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.45;margin-top:var(--s-3);max-width:40ch;color:var(--mid)}
+.proximos{margin-top:var(--s-5)}
+.proximos > p{font-size:13px;color:var(--mid);margin-bottom:var(--s-2)}
+.proximos ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.proximos li{display:flex;gap:var(--s-2);padding:var(--s-3) 0;border-bottom:1px solid var(--alto)}
+.proximos li > span{font-size:13px;color:var(--mid);min-width:24px;padding-top:4px}
+.proximos b{display:block;font-weight:400;font-size:20px;letter-spacing:-.01em;line-height:1.3}
+.proximos small{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:var(--mid)}
+.obrigado .acoes{margin-top:var(--s-4)}
+.direto-obrigado{margin-top:var(--s-4);font-size:14px;line-height:1.7;color:var(--mid)}
+.direto-obrigado a{color:var(--ink)}
+.assinatura{margin-top:var(--s-4);font-size:16px}
+.assinatura b{display:block;font-weight:400;font-size:22px;letter-spacing:-.02em}
+/* Vídeo de boas-vindas dos fundadores: ainda não existe, então é um slot visível com a foto dos dois */
+.boas-vindas{position:relative;display:block;margin:0;background:var(--ink);color:var(--white)}
+.boas-vindas img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;opacity:.75}
+.boas-vindas .play-grande{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92)}
+.boas-vindas .play-grande::after{content:"";position:absolute;left:31px;top:24px;border-left:20px solid var(--ink);border-top:14px solid transparent;border-bottom:14px solid transparent}
+.boas-vindas figcaption{position:absolute;left:0;right:0;bottom:0;padding:var(--s-3);background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:14px;line-height:1.4}
+.boas-vindas figcaption b{display:block;font-size:18px;font-weight:400;letter-spacing:-.01em}
+.slot-aviso{margin-top:var(--s-1);font-size:12px;color:var(--mid)}
+@media (min-width:1025px){
+  .obrigado .colunas{flex-direction:row;justify-content:space-between;align-items:flex-start}
+  .obrigado .texto{flex:0 0 50%}
+  .obrigado .lado{flex:0 0 42%;position:sticky;top:calc(var(--nav-h) + var(--s-4))}
+}
+
+/* Agenda do Cal.com embutida (como em /contact-us) */
+.agenda{background:var(--white)}
+.agenda h2{font-size:var(--h-l);line-height:.95}
+.agenda .lede{font-size:18px;margin-top:var(--s-2);color:var(--mid);max-width:52ch}
+/* acima dos fios de coluna do fundo (z-index 5), que não devem cruzar o calendário */
+.agenda-moldura{position:relative;z-index:6;margin-top:var(--s-5);border:1px solid var(--alto);background:#FAFAFA}
+.agenda-moldura iframe{display:block;width:100%;height:1080px;border:0}
+.agenda-nota{margin-top:var(--s-2);font-size:13px;color:var(--mid)}
+@media (min-width:768px){ .agenda-moldura iframe{height:760px} }
+
+.trabalho .legenda small{display:block;margin-top:3px;font-size:12px;color:rgba(255,255,255,.55)}
+/* =========================================================
+   MOVIMENTO — entrada do hero; respeita reduced-motion
+   ========================================================= */
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .local,.hero h1,.hero .lede,.hero .acoes,.hero-filme{animation:sobe .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .local{animation-delay:.05s}
+.hero h1{animation-delay:.12s}
+.hero .lede{animation-delay:.28s}
+.hero .acoes{animation-delay:.38s}
+.hero-filme{animation-delay:.48s}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="linhas-grid" aria-hidden="true"><div class="container"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+
+<!-- ======================= HEADER ======================= -->
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="MoveUp Studio">
+      <img src="../assets/img/logo-moveup-on-light.png" alt="MoveUp Studio" width="367" height="240">
+    </a>
+    
+    <!-- Na thank-you o único CTA é a agenda (#book). -->
+    <a class="btn" href="#book" data-cta="book" data-cta-location="header">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======================= OBRIGADO =======================
+     Destino do formulário de qualquer LP, depois que o Netlify responde OK (generate_lead já disparou na LP).
+     Referência de estrutura: honeyweddings.au/thank-you. Página noindex. -->
+<section class="obrigado" aria-labelledby="obrigado-titulo">
+  <div class="container">
+    <div class="colunas">
+      <div class="texto">
+        <p class="rotulo">Brief received</p>
+        <h1 id="obrigado-titulo">Thanks. Your brief is with Greg and Hannah.</h1>
+        <p class="lede">We read every brief ourselves, then come back with how we'd fix it.</p>
+
+        <div class="proximos">
+          <p>What happens next</p>
+          <ol role="list">
+            <li><span>01</span><div><b>Greg or Hannah reads your brief</b><small>and replies by email within [reply time to confirm].</small></div></li>
+            <li><span>02</span><div><b>Want to talk sooner? Book a 30-minute call</b><small>Pick a time below. Bring the brief, leave with a plan.</small></div></li>
+            <li><span>03</span><div><b>On the call</b><small>We tell you which product fits and roughly what it would cost. If it's a fit, we send a written proposal with the scope, dates and a fixed price.</small></div></li>
+          </ol>
+        </div>
+
+        <div class="acoes"><a class="btn" href="#book" data-cta="book" data-cta-location="thank_you">Book a 30-minute call</a></div>
+
+        <p class="direto-obrigado">Need us sooner? Email <a href="mailto:gregori@moveup.studio">gregori@moveup.studio</a> or <a href="mailto:hannah@moveup.studio">hannah@moveup.studio</a>, or call <a href="tel:+64224243805">+64 22 424 3805</a>.</p>
+        <p class="assinatura">Talk soon,<b>Greg and Hannah</b></p>
+      </div>
+
+      <div class="lado">
+        <!-- SLOT: vídeo de boas-vindas dos fundadores (~30s, gravado em casa, como na referência).
+             Trocar a foto por <video> ou embed do Vimeo quando existir. -->
+        <figure class="boas-vindas">
+          <img src="../assets/img/founders-greg-hannah.webp" alt="Greg Casagrande and Hannah Freeman-Greene, co-founders of MoveUp Studio" width="810" height="608">
+          <span class="play-grande" aria-hidden="true"></span>
+          <figcaption><b>A quick hello from Greg and Hannah</b>What happens with your brief, and what to bring to the call.</figcaption>
+        </figure>
+        <p class="slot-aviso">[Video to record: a 30-second welcome from the founders. The photo holds its place for now.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= AGENDA (Cal.com) =======================
+     Mesmo componente da agenda de /contact-us. Embutida, nunca em nova aba: assim o tags.js ouve
+     bookingSuccessful e dispara booked_call. Nome e e-mail do formulário chegam por parâmetro (preenchimento
+     automático do Cal.com), junto com UTMs e gclid (o gclid precisa de uma pergunta oculta "gclid" no tipo de evento). -->
+<section class="agenda" id="book" aria-labelledby="agenda-titulo">
+  <div class="container">
+    <p class="rotulo">Book a call</p>
+    <h2 id="agenda-titulo">Book a 30-minute call.</h2>
+    <p class="lede">Pick a time that suits you. You talk to Greg or Hannah, and your name and email are already filled in.</p>
+    <div class="agenda-moldura">
+      <iframe id="agenda-cal" title="Book a 30-minute call with MoveUp" loading="lazy"
+              src="https://cal.com/gregori-casagrande/clarity-call?embed=true&amp;theme=light&amp;layout=month_view"></iframe>
+    </div>
+    <p class="agenda-nota">Times show in your own time zone. Calls happen on Google Meet.</p>
+  </div>
+</section>
+
+<!-- ======================= ENQUANTO ISSO ======================= -->
+<section class="trabalhos escuro" aria-labelledby="trabalhos-titulo">
+  <div class="container">
+    <header class="secao-titulo">
+      <p class="rotulo">While you wait</p>
+      <h2 id="trabalhos-titulo">A few films we've made.</h2>
+    </header>
+    <ul class="trabalhos-grid" role="list">
+      <li class="trabalho"><a href="https://vimeo.com/1095642321" target="_blank" rel="noopener" data-film="Crossware explainer video"><img src="../assets/work/crossware-explainer.webp" alt="" width="1280" height="720"><span class="legenda"><span>Crossware<small>Explainer film · 2026 Telly Silver</small></span><span>1:18</span></span></a></li>
+      <li class="trabalho"><a href="https://vimeo.com/1157383980" target="_blank" rel="noopener" data-film="PurchasePlus explainer video"><img src="../assets/work/purchaseplus-paperwork-beast.webp" alt="" width="640" height="360"><span class="legenda"><span>PurchasePlus<small>Explainer film</small></span><span>1:04</span></span></a></li>
+      <li class="trabalho"><a href="https://vimeo.com/1185294684" target="_blank" rel="noopener" data-film="Pearl Diver explainer video"><img src="../assets/work/pearl-diver-explainer.webp" alt="" width="640" height="360"><span class="legenda"><span>Pearl Diver<small>Explainer film</small></span><span>1:20</span></span></a></li>
+    </ul>
+    <p class="nota apoio"><a class="link-seta" href="https://moveupstudio.co.nz/our-works" target="_blank" rel="noopener">See all our work →</a></p>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= RODAPÉ ======================= -->
+<footer class="rodape">
+  <div class="container">
+    <div class="linhas">
+      <p class="apoio">Motion design from Auckland for software and tech brands.</p>
+      <!-- Rodapé sem links: nada leva o visitante para fora da página -->
+      <p class="legal">©2026 MoveUp Studio, Auckland</p>
+    </div>
+  </div>
+  <p class="wordmark" aria-hidden="true">MOVEUP</p>
+</footer>
+
+<script>
+/* Preenche a agenda com o nome que veio do formulário e com a origem do lead.
+   O e-mail NÃO pode ir no endereço do iframe: o Cal.com responde 403 quando a URL tem um e-mail.
+   Em produção: usar o embed oficial do Cal.com (como em /contact-us), passando name e email em
+   config: { name, email } — aí os dois chegam preenchidos. UTMs e gclid podem ir na URL. */
+const params = new URLSearchParams(location.search);
+const cal = document.getElementById("agenda-cal");
+const url = new URL(cal.getAttribute("src"));
+["name", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid"]
+  .forEach(k => { if (params.get(k)) url.searchParams.set(k, params.get(k)); });
+cal.src = url.toString();
+</script>
+</body>
+</html>

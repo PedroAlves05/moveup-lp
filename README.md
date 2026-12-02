@@ -1,14 +1,16 @@
 # MoveUp Studio: landing page prototypes
 
-Prototypes of the Google Ads landing pages for MoveUp Studio, aimed at software and tech teams in Australia. On every page, every button leads to one action: sending a brief.
+Prototypes of the Google Ads landing pages for MoveUp Studio, aimed at software and tech teams in Australia. On every landing page, every button leads to one action: sending a brief. After the brief, people land on a thank-you page where they can book a call.
 
 | Page | What it promotes | Live link | Hero variants |
 |---|---|---|---|
 | **Vision** | Explainer films (main product) | https://pedroalves05.github.io/moveup-lp/ | `?v=explainer` (default), `?v=motion` |
 | **Cadence** | Monthly ad videos, made and run for you | https://pedroalves05.github.io/moveup-lp/cadence/ | `?v=ads` (default), `?v=performance` |
 | **All services** | Studio overview: Vision first, then Cadence, Immersion, Momentum and add-ons | https://pedroalves05.github.io/moveup-lp/all-services/ | — |
+| **Immersion** | Interactive websites and demos | https://pedroalves05.github.io/moveup-lp/immersion/ | `?v=website` (default), `?v=demo` |
+| **Thank you** | Where every form leads: next steps and a call booking with the founders | https://pedroalves05.github.io/moveup-lp/thank-you/ | — |
 
-> These are visual and structural references, not production code. The forms do not send anything and there are no tracking tags. The production versions are meant to live on moveupstudio.co.nz at `/lp/<name>`.
+> These are visual and structural references, not production code. The forms do not send anything and there are no tracking tags. The calendar on the thank-you page is the real Cal.com booking page, so please don't book test calls. The production versions are meant to live on moveupstudio.co.nz at `/lp/<name>`.
 
 ## What's in this repository
 
@@ -17,7 +19,9 @@ Prototypes of the Google Ads landing pages for MoveUp Studio, aimed at software 
 | [`index.html`](index.html) | Vision page: HTML, CSS and a few lines of JavaScript in one file |
 | [`cadence/index.html`](cadence/index.html) | Cadence page, same design system |
 | [`all-services/index.html`](all-services/index.html) | All-services page, same design system |
-| [`DEVELOPER-BRIEF.md`](DEVELOPER-BRIEF.md) | Spec for building them: design tokens, sections, hero variants, form fields, tracking events, thank-you page and open items. Written for the Vision page; the other two share the same tokens, form and tracking |
+| [`immersion/index.html`](immersion/index.html) | Immersion page, same design system |
+| [`thank-you/index.html`](thank-you/index.html) | Thank-you page, same design system |
+| [`DEVELOPER-BRIEF.md`](DEVELOPER-BRIEF.md) | Spec for building them: design tokens, sections, hero variants, form fields, tracking events, thank-you page and open items. Written for the Vision page; the other pages share the same tokens, form and tracking |
 | [`assets/`](assets) | Fonts, logo, film thumbnails, ad stills, client logos and photos, all taken from moveupstudio.co.nz |
 
 ## Page structure
@@ -28,7 +32,11 @@ Prototypes of the Google Ads landing pages for MoveUp Studio, aimed at software 
 
 **All services:** header · brand hero with proof strip · client logos · all products in one grid (Vision first) · how a Vision film is made · work from every product · the founders · Google reviews · questions · brief form · footer.
 
-After the form, each page is meant to send people to a thank-you page where they can book a call with the founders.
+**Immersion:** header · hero with a scroll through the MoveUp site · client logos · Immersion card with three tabs (website, demo, with a film) · from sitemap to launch · films that can live on a site · the founders · Google reviews · questions · brief form · footer.
+
+**Thank you:** header · thanks and what happens next, with a slot for a short welcome video from the founders · Cal.com calendar to book a 30-minute call · a few films to watch while waiting · footer.
+
+The forms on the prototypes don't redirect yet; in production, each one sends people to the thank-you page after the brief is sent.
 
 ## Run it locally
 
