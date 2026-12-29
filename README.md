@@ -8,9 +8,11 @@ Prototypes of the Google Ads landing pages for MoveUp Studio, aimed at software 
 | **Cadence** | Monthly ad videos, made and run for you | https://pedroalves05.github.io/moveup-lp/cadence/ | `?v=ads` (default), `?v=performance` |
 | **All services** | Studio overview: Vision first, then Cadence, Immersion, Momentum and add-ons | https://pedroalves05.github.io/moveup-lp/all-services/ | — |
 | **Immersion** | Interactive websites and demos | https://pedroalves05.github.io/moveup-lp/immersion/ | `?v=website` (default), `?v=demo` |
-| **Thank you** | Where every form leads: next steps and a call booking with the founders | https://pedroalves05.github.io/moveup-lp/thank-you/ | — |
+| **Video** | All services, short version: one video and a step-by-step form in a popup | https://pedroalves05.github.io/moveup-lp/video/ | — |
+| **Video thanks** | Where the Video page form leads: book a call | https://pedroalves05.github.io/moveup-lp/video/thanks/ | — |
+| **Thank you** | Where the other forms lead: next steps and a call booking with the founders | https://pedroalves05.github.io/moveup-lp/thank-you/ | — |
 
-> These are visual and structural references, not production code. The forms do not send anything and there are no tracking tags. The calendar on the thank-you page is the real Cal.com booking page, so please don't book test calls. The production versions are meant to live on moveupstudio.co.nz at `/lp/<name>`.
+> These are visual and structural references, not production code. The forms do not send anything and there are no tracking tags. The calendar on both thank-you pages is the real Cal.com booking page, so please don't book test calls. The production versions are meant to live on moveupstudio.co.nz at `/lp/<name>`.
 
 ## What's in this repository
 
@@ -20,6 +22,8 @@ Prototypes of the Google Ads landing pages for MoveUp Studio, aimed at software 
 | [`cadence/index.html`](cadence/index.html) | Cadence page, same design system |
 | [`all-services/index.html`](all-services/index.html) | All-services page, same design system |
 | [`immersion/index.html`](immersion/index.html) | Immersion page, same design system |
+| [`video/index.html`](video/index.html) | Video page. `FORM_ENDPOINT` at the top of its script sets where the form is sent |
+| [`video/thanks/index.html`](video/thanks/index.html) | Thanks page for the Video page |
 | [`thank-you/index.html`](thank-you/index.html) | Thank-you page, same design system |
 | [`DEVELOPER-BRIEF.md`](DEVELOPER-BRIEF.md) | Spec for building them: design tokens, sections, hero variants, form fields, tracking events, thank-you page and open items. Written for the Vision page; the other pages share the same tokens, form and tracking |
 | [`assets/`](assets) | Fonts, logo, film thumbnails, ad stills, client logos and photos, all taken from moveupstudio.co.nz |
@@ -34,9 +38,11 @@ Prototypes of the Google Ads landing pages for MoveUp Studio, aimed at software 
 
 **Immersion:** header · hero with a scroll through the MoveUp site · client logos · Immersion card with three tabs (website, demo, with a film) · from sitemap to launch · films that can live on a site · the founders · Google reviews · questions · brief form · footer.
 
+**Video:** logo · headline, paragraph and brand video on one screen · button that opens a four-step form (service, industry, start, contact) · then its own thanks page with the Cal.com calendar.
+
 **Thank you:** header · thanks and what happens next, with a slot for a short welcome video from the founders · Cal.com calendar to book a 30-minute call · a few films to watch while waiting · footer.
 
-The forms on the prototypes don't redirect yet; in production, each one sends people to the thank-you page after the brief is sent.
+Only the Video page moves on to its thanks page. The other forms don't redirect yet; in production, each one sends people to the thank-you page after the brief is sent.
 
 ## Run it locally
 

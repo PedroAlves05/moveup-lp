@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explain complex products through animation | MoveUp Studio</title>
+<meta name="description" content="Watch how MoveUp Studio explains complex products through animation, then book a call with Greg and Hannah.">
+<!-- Campaign page prototype: kept out of search, like the live pages under /lp/ -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/img/logo-moveup-on-light.png">
+<style>
+@font-face{font-family:"General Sans";src:url("../assets/fonts/general-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"General Sans";src:url("../assets/fonts/general-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--concrete:#F2F2F2;--ink:#000;--white:#fff;--soft:rgba(255,255,255,.66);--line:rgba(0,0,0,.16);--edge:rgba(255,255,255,.4);--teal:#76CDDA;--nav:64px;--gut:clamp(16px,2.2vw,32px);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--concrete);color:var(--ink);color-scheme:light;font:400 16px/1.45 "General Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2{font-weight:400;letter-spacing:-.045em;text-wrap:balance}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* Headline, paragraph, video */
+header{display:flex;justify-content:space-between;align-items:center;height:var(--nav);padding:0 var(--gut);background:var(--concrete);border-bottom:1px solid var(--line)}
+header img{display:block;height:42px;width:auto}
+.hero{text-align:center;background:var(--concrete)}
+.copy{padding:clamp(24px,3.6vh,44px) var(--gut) clamp(18px,2.8vh,30px)}
+h1{font-size:clamp(35px,min(4.4vw,7.4vh),72px);line-height:.98;max-width:27ch;margin:0 auto}
+.copy p{font-size:clamp(17px,1.4vw,21px);line-height:1.35;max-width:48ch;margin:12px auto 0;text-wrap:balance}
+.stage{padding:0 var(--gut) var(--gut)}
+.film{position:relative;aspect-ratio:1;width:100%;max-height:calc(100svh - 32px);margin:0 auto;background:#000;overflow:hidden}
+.film video{display:block;width:100%;height:100%;object-fit:contain}
+#toggle{position:absolute;inset:0;width:100%;border:0;background:transparent}
+#toggle:focus-visible{outline-offset:-5px}
+.ctl{position:absolute;top:14px;right:14px;display:flex;gap:8px}
+#sound{min-height:44px;padding:0 16px;background:var(--white);color:var(--ink);border:1px solid var(--white);font-weight:600;font-size:15px}
+#sound:hover{background:var(--ink);color:var(--white)}
+.big{position:absolute;inset:0;margin:auto;width:84px;height:84px;display:grid;place-items:center;background:var(--white);pointer-events:none;transition:background .2s}
+.big::before{content:"";margin-left:5px;border:14px solid transparent;border-left:22px solid var(--ink);border-right:0}
+#toggle:hover+.big{background:var(--teal)}
+#full{position:relative;width:44px;height:44px;padding:0;background:var(--white);border:1px solid var(--white);color:var(--ink)}
+#full:hover{background:var(--ink);color:var(--white)}
+#full::before,#full::after{content:"";position:absolute;width:9px;height:9px;border:solid;border-width:2px 2px 0 0;top:11px;right:11px}
+#full::after{top:auto;right:auto;bottom:11px;left:11px;transform:rotate(180deg)}
+.film:fullscreen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto}
+.film:fullscreen #full::before{top:8px;right:8px;transform:rotate(180deg)}
+.film:fullscreen #full::after{bottom:8px;left:8px;transform:none}
+.playing .big,.film:not(.playing) #sound{display:none}
+.film i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--white);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* Popup form, one question per step */
+dialog.book{width:min(920px,calc(100vw - 32px));max-width:none;height:min(660px,calc(100dvh - 32px));max-height:none;margin:auto;padding:0;border:1px solid var(--edge);background:var(--ink);color:var(--white);overflow:auto}
+dialog.book:not([open]){display:none}
+dialog.book::backdrop{background:rgba(0,0,0,.72)}
+#close{position:absolute;z-index:1;top:10px;right:10px;width:44px;height:44px;background:none;border:0}
+#close::before,#close::after{content:"";position:absolute;left:12px;top:21px;width:20px;height:1.5px;background:var(--white);transform:rotate(45deg)}
+#close::after{transform:rotate(-45deg)}
+#close:hover{background:#262626}
+.act{padding:0 var(--gut) clamp(18px,3vh,30px)}
+.act .go{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.act .go:hover{background:transparent;color:var(--ink)}
+#form{display:flex;flex-direction:column;min-height:100%;padding:52px clamp(18px,4vw,44px) 20px}
+.meta{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--soft);font-size:15px}
+.link{min-height:44px;padding:0;background:none;border:0;color:var(--white);text-decoration:underline 1px;text-underline-offset:6px}
+.link:hover{text-decoration-thickness:2px}
+.track{height:2px;background:rgba(255,255,255,.2)}
+.track b{display:block;transition:transform .3s var(--ease);height:100%;background:var(--white);transform-origin:0 50%}
+.step{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(28px,5vh,52px);padding:24px 0;text-align:center;animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(26px)}}
+h2{font-size:clamp(38px,5vw,64px);line-height:.95;max-width:15ch}
+h1:focus,h2:focus{outline:0}
+.opts{display:grid;gap:10px;width:100%}
+.opt{min-height:64px;padding:12px 18px;background:var(--ink);border:1px solid var(--edge);font-size:clamp(18px,1.45vw,21px);letter-spacing:-.02em;transition:background .15s,color .15s}
+.opt[aria-pressed=true]{background:var(--white);border-color:var(--white);color:var(--ink)}
+@media(hover:hover){.opt:hover{background:var(--white);border-color:var(--white);color:var(--ink)}}
+.fields{display:grid;gap:14px;width:100%;max-width:720px;text-align:left}
+label{display:block;font-size:15px;margin-bottom:6px}
+.note,label span{color:var(--soft)}
+input{width:100%;height:58px;padding:0 16px;background:#1c1c1c;border:1px solid var(--edge);font-size:18px}
+input[aria-invalid=true]{border-color:#ff9d8a}
+.err{color:#ffb3a4;font-size:15px}
+.err:empty{display:none}
+.go{width:100%;min-height:60px;padding:12px 28px;background:var(--white);color:var(--ink);border:1px solid var(--white);font-weight:600;font-size:17px}
+.go:hover{background:var(--ink);color:var(--white)}
+.go:disabled{background:#2c2c2c;border-color:#2c2c2c;color:#aaa;cursor:default}
+.note{font-size:14px;text-align:center}
+.tight h2{font-size:clamp(34px,4.2vw,52px)}
+@media(min-width:620px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt:last-child:nth-child(odd){grid-column:1/-1}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:619px){.pair{display:grid;gap:14px}}
+@media(min-width:700px){
+  .hero{display:flex;flex-direction:column;height:calc(100svh - var(--nav) - 1px);min-height:540px}
+  .stage{flex:1 1 0;min-height:0;width:100%;padding:0;margin-bottom:clamp(12px,2vh,20px);container-type:size}
+  .film{width:min(75vw,100cqh);max-height:none}
+  .copy p{max-width:none}
+  .act .go{width:auto;min-width:240px}
+}
+@media(min-width:700px) and (max-aspect-ratio:1/1){.hero{height:auto;min-height:0}.stage{flex:none;height:75vw}}
+@media(min-width:960px){.opt{min-height:76px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/img/logo-moveup-on-light.png" alt="MoveUp Studio" width="367" height="240">
+</header>
+
+<main class="hero">
+  <div class="copy">
+    <h1>We are specialists in explaining complex products through animation.</h1>
+    <p>Watch the video to see how we can help. Then answer a few quick questions and book a call with Greg and Hannah.</p>
+  </div>
+  <div class="stage">
+    <div class="film" id="film">
+      <video id="vid" src="../assets/video/manifesto.mp4" poster="../assets/video/manifesto-poster.jpg" playsinline preload="metadata"></video>
+      <button type="button" id="toggle" aria-label="Play the video"></button>
+      <span class="big" aria-hidden="true"></span>
+      <i id="bar"></i>
+      <div class="ctl"><button type="button" id="sound">Pause</button><button type="button" id="full" aria-label="Full screen"></button></div>
+    </div>
+  </div>
+  <div class="act"><button type="button" class="go" id="open" data-cta="brief" data-cta-location="hero">Book a call</button></div>
+</main>
+
+<dialog class="book" id="book" aria-label="Book a call">
+  <button type="button" id="close" aria-label="Close"></button>
+  <form id="form" name="brief" data-form-id="brief_form" novalidate>
+    <input type="hidden" name="product">
+    <input type="hidden" name="industry">
+    <input type="hidden" name="timeline">
+    <input type="hidden" name="utm_source">
+    <input type="hidden" name="utm_medium">
+    <input type="hidden" name="utm_campaign">
+    <input type="hidden" name="utm_content">
+    <input type="hidden" name="utm_term">
+    <input type="hidden" name="gclid">
+    <input type="hidden" name="gbraid">
+    <input type="hidden" name="wbraid">
+    <input type="hidden" name="fbclid">
+    <input type="hidden" name="li_fat_id">
+    <input type="hidden" name="landing_page">
+    <input type="hidden" name="lp_variant" value="video">
+
+    <div class="meta"><span id="hint">Takes about a minute</span><button type="button" class="link" id="back" hidden>Back</button><span id="count">1 of 4</span></div>
+    <div class="track"><b id="progress" style="transform:scaleX(.25)"></b></div>
+
+    <div class="step" data-step>
+      <h2 tabindex="-1">Which service are you interested in?</h2>
+      <div class="opts" data-field="product">
+        <button type="button" class="opt" aria-pressed="false">Explainer video</button>
+        <button type="button" class="opt" aria-pressed="false">Interactive website</button>
+        <button type="button" class="opt" aria-pressed="false">Video ads</button>
+        <button type="button" class="opt" aria-pressed="false">Not sure yet</button>
+      </div>
+    </div>
+
+    <div class="step" data-step hidden>
+      <h2 tabindex="-1">What industry are you in?</h2>
+      <div class="opts" data-field="industry">
+        <button type="button" class="opt" aria-pressed="false">Software or SaaS</button>
+        <button type="button" class="opt" aria-pressed="false">Finance or fintech</button>
+        <button type="button" class="opt" aria-pressed="false">Health</button>
+        <button type="button" class="opt" aria-pressed="false">Agency</button>
+        <button type="button" class="opt" aria-pressed="false">Other</button>
+      </div>
+    </div>
+
+    <div class="step" data-step hidden>
+      <h2 tabindex="-1">When do you want to start?</h2>
+      <div class="opts" data-field="timeline">
+        <button type="button" class="opt" aria-pressed="false">As soon as possible</button>
+        <button type="button" class="opt" aria-pressed="false">In 1 to 3 months</button>
+        <button type="button" class="opt" aria-pressed="false">Just researching</button>
+      </div>
+    </div>
+
+    <div class="step tight" data-step hidden>
+      <h2 tabindex="-1">Where can we reach you?</h2>
+      <div class="fields">
+        <div class="pair">
+          <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required aria-describedby="err"></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="err"></div>
+        </div>
+        <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="err"></div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="go" id="send" data-cta-location="form">Send</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* SETUP: address that receives the form (POST, form-encoded).
+   While it is empty nothing is sent: the page only moves on to the thanks page. */
+const FORM_ENDPOINT = '';
+const THANKS_URL = 'thanks/';
+
+const $ = id => document.getElementById(id);
+
+/* Video: starts paused, one click plays it with sound */
+const vid = $('vid'), film = $('film'), toggle = $('toggle');
+const play = () => vid.play().catch(() => {});
+toggle.onclick = $('sound').onclick = () => vid.paused || vid.ended ? play() : vid.pause();
+['play', 'pause', 'ended'].forEach(type => vid.addEventListener(type, () => {
+  const on = !vid.paused && !vid.ended;
+  film.classList.toggle('playing', on);
+  toggle.setAttribute('aria-label', on ? 'Pause the video' : 'Play the video');
+}));
+vid.addEventListener('timeupdate', () => {
+  if (vid.duration) $('bar').style.transform = `scaleX(${vid.currentTime / vid.duration})`;
+});
+
+/* Full screen: the whole player where supported, the native video player on iPhone */
+$('full').onclick = () => {
+  if (document.fullscreenElement) return document.exitFullscreen();
+  if (vid.paused) play();
+  if (film.requestFullscreen) return film.requestFullscreen().catch(() => {});
+  if (!vid.webkitEnterFullscreen) return;
+  const enter = () => { try { vid.webkitEnterFullscreen(); } catch (e) {} };
+  vid.readyState ? enter() : vid.addEventListener('loadedmetadata', enter, { once: true });
+};
+document.addEventListener('fullscreenchange', () =>
+  $('full').setAttribute('aria-label', document.fullscreenElement ? 'Exit full screen' : 'Full screen'));
+
+/* Steps */
+const form = $('form'), pop = $('book'), field = form.elements;
+const steps = [...form.querySelectorAll('[data-step]')];
+let step = 0;
+const focusTitle = () => steps[step].querySelector('h2').focus({ preventScroll: true });
+function show(n) {
+  step = n;
+  steps.forEach((el, i) => el.hidden = i !== n);
+  $('hint').hidden = n > 0;
+  $('back').hidden = n === 0;
+  $('count').textContent = `${n + 1} of ${steps.length}`;
+  $('progress').style.transform = `scaleX(${(n + 1) / steps.length})`;
+  focusTitle();
+}
+$('back').onclick = () => show(step - 1);
+form.querySelectorAll('.opts').forEach(group => {
+  const options = [...group.children];
+  options.forEach(option => option.onclick = () => {
+    options.forEach(o => o.setAttribute('aria-pressed', o === option));
+    field[group.dataset.field].value = option.textContent;
+    show(step + 1);
+  });
+});
+
+/* Popup: closing it keeps the answers */
+$('open').onclick = () => {
+  vid.pause();
+  pop.showModal();
+  document.documentElement.style.overflow = 'hidden';
+  focusTitle();
+};
+$('close').onclick = () => pop.close();
+pop.onclick = e => { if (e.target === pop) pop.close(); };
+pop.addEventListener('close', () => document.documentElement.style.overflow = '');
+
+/* Where the visitor came from (on the live site, cta.js fills these) */
+const params = new URLSearchParams(location.search);
+form.querySelectorAll('input[type=hidden]').forEach(i => {
+  if (/^utm_|clid$|braid$|fat_id$/.test(i.name)) i.value = params.get(i.name) || '';
+});
+field.landing_page.value = location.pathname;
+
+/* Check the contact step and send */
+const contact = ['name', 'phone', 'email'];
+contact.forEach(id => $(id).oninput = () => { $(id).removeAttribute('aria-invalid'); $('err').textContent = ''; });
+function problem() {
+  const name = $('name').value.trim(), phone = $('phone').value.trim(), email = $('email').value.trim();
+  if (name.length < 2) return ['name', 'Add your name to continue.'];
+  if (!phone) return ['phone', 'Add your phone number to continue.'];
+  if (phone.replace(/\D/g, '').length < 7) return ['phone', 'Check your phone number, it looks incomplete.'];
+  if (!/^\S+@\S+\.\S+$/.test(email)) return ['email', 'Check your email, it looks incomplete.'];
+}
+function busy(on) { $('send').disabled = on; $('send').textContent = on ? 'Sending' : 'Send'; }
+form.onsubmit = async e => {
+  e.preventDefault();
+  if ($('send').disabled) return;
+  contact.forEach(id => $(id).removeAttribute('aria-invalid'));
+  const bad = problem();
+  if (bad) {
+    $('err').textContent = bad[1];
+    $(bad[0]).setAttribute('aria-invalid', 'true');
+    return $(bad[0]).focus();
+  }
+  busy(true);
+  try {
+    if (FORM_ENDPOINT) {
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+      if (!res.ok) throw new Error(res.status);
+    }
+  } catch (err) {
+    busy(false);
+    $('err').textContent = 'That didn’t send. Please try again.';
+    return;
+  }
+  /* LIVE: fire the lead event here, only after the form was accepted */
+  try { sessionStorage.setItem('mu_first_name', $('name').value.trim().split(/\s+/)[0]); } catch (e) {}
+  location.href = THANKS_URL;
+};
+addEventListener('pageshow', () => busy(false)); /* coming back from the thanks page */
+</script>
+</body>
+</html>
